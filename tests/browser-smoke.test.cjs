@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..');
 let server, base;
 const types = {'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8',
-  '.svg':'image/svg+xml','.xml':'application/xml; charset=utf-8'};
+  '.svg':'image/svg+xml','.xml':'application/xml; charset=utf-8','.webp':'image/webp'};
 const startServer = () => new Promise(resolve => {
   server = http.createServer(async (req,res) => {
     try {
@@ -31,6 +31,38 @@ const appGalleryUrl = 'https://appgallery.huawei.com/app/detail?id=com.nowen.not
 test.before(async () => { await startServer(); });
 test.after(async () => { await new Promise(resolve=>server.close(resolve)); });
 for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit Safari',webkit]]) {
+  test(engineName + ': product slides show working screenshots and links', async () => {
+    const browser = await engine.launch({headless:true});
+    const page = await browser.newPage({viewport:{width:320,height:800},reducedMotion:'reduce'});
+    try {
+      await page.goto(base + '/#/');
+      const showcase = page.getByRole('region',{name:'NOWEN 产品'});
+      const products = [
+        ['弄文书签','https://github.com/cropflre/NOWEN','https://github.com/cropflre/NOWEN/releases'],
+        ['弄文阅读','https://github.com/cropflre/nowen-reader','#/reader'],
+        ['弄文影视','https://github.com/cropflre/nowen-video','https://github.com/cropflre/nowen-video/releases'],
+        ['弄文笔记','#/note','#/note/download']
+      ];
+      assert.equal(await showcase.getByRole('tab',{selected:true}).innerText(),products[0][0]);
+      for (const [name, firstLink, secondLink] of products) {
+        await showcase.getByRole('tab',{name}).click();
+        const panel = showcase.getByRole('tabpanel',{name});
+        assert.equal(await showcase.getByRole('tabpanel').count(),1);
+        assert.deepEqual(await panel.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href'))),[firstLink,secondLink]);
+        const image = panel.getByRole('img');
+        await image.scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => document.querySelector('.showcase-slide:not([hidden]) img').naturalWidth > 0);
+      }
+      await showcase.getByRole('tab',{name:'弄文笔记'}).press('ArrowRight');
+      assert.equal(await showcase.getByRole('tab',{selected:true}).innerText(),'弄文书签');
+      await showcase.getByRole('button',{name:'上一张产品幻灯片'}).click();
+      assert.equal(await showcase.getByRole('tabpanel').getAttribute('id'),'showcase-note');
+      await showcase.getByRole('button',{name:'下一张产品幻灯片'}).click();
+      assert.equal(await showcase.getByRole('tabpanel').getAttribute('id'),'showcase-bookmarks');
+      assert.equal(await page.evaluate(() => document.querySelector('.showcase-toolbar').scrollWidth <= document.querySelector('.showcase-toolbar').clientWidth),true);
+    } finally { await browser.close(); }
+  });
+
   test(engineName + ': legacy help, Note routes, download fallback and OS tabs', async () => {
     const browser = await engine.launch({headless:true});
     const page = await browser.newPage({viewport:{width:1280,height:850}});
@@ -257,7 +289,7 @@ test('NOWEN UI v2: branded home, light/dark, responsive and reduced-motion suppo
       assert.equal(await page.locator('input[type="search"]').count(),1);
       assert.equal(await page.locator('.studio-preview-image').count(),1);
       assert.equal(await page.locator('.shot-note-item').count(),2);
-      assert.equal(await page.locator('.product-card').count(),4);
+      assert.equal(await page.getByRole('tablist',{name:'产品幻灯片'}).getByRole('tab').count(),4);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://nowen.cn/');
       assert.equal(await page.locator('a.header-download').getAttribute('href'),'#/note/download');
       assert.equal(await page.locator('a.header-community').getAttribute('href'),'https://community.nowen.cn');
