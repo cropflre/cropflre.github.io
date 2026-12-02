@@ -46,6 +46,46 @@
 
   const additions = [
     {
+      slug: 'cloudflare-deploy', group: 'clients', title: 'Cloudflare Workers 免费一键部署（无需服务器）',
+      summary: '无需购买服务器、无需绑卡、无需独立域名，3 分钟通过网页按钮或 AI Agent 提示词免费部署在线版 Nowen Note。',
+      keywords: 'Cloudflare Workers 免费 部署 一键部署 Durable Objects SQLite 无需服务器 AI Agent 提示词 wrangler workers.dev', updated: '2026-12-01', time: '5 分钟',
+      body: `
+        <div class="callout info"><strong>零服务器成本（实验性）</strong><span>基于 Cloudflare Workers Free 与两个免费 SQLite Durable Objects（笔记库 + 独立附件库），无需信用卡、无需买服务器、无需配 R2 即可使用。</span></div>
+        <h2>方式一：网页点按钮一键部署（最简单）</h2>
+        <p>只需要一个免费的 GitHub 账号和一个免费的 Cloudflare 账号：</p>
+        <p><a href="https://deploy.workers.cloudflare.com/?url=https://github.com/cropflre/nowen-note/tree/main/deploy/cloudflare" target="_blank" rel="noopener noreferrer"><strong>点击这里一键部署到 Cloudflare Workers ↗</strong></a></p>
+        <ol class="steps">
+          <li><b>登录并授权</b><span>点击上方链接，登录免费的 Cloudflare 账号并按提示授权 GitHub（Cloudflare 会自动 Fork 仓库用于构建）。</span></li>
+          <li><b>设置管理员密码</b><span>在 <code>ADMIN_PASSWORD</code> 中填入管理员 <code>admin</code> 的初始密码（至少 8 位）。</span></li>
+          <li><b>等待部署完成</b><span>点击 Deploy，约 1～3 分钟后打开生成的 <code>https://nowen-note.&lt;你的子域&gt;.workers.dev</code>。</span></li>
+          <li><b>登录使用</b><span>用户名填 <code>admin</code>，密码填刚才设置的 <code>ADMIN_PASSWORD</code>（登录后可在设置中修改）。</span></li>
+        </ol>
+        <h2>方式二：复制提示词让 AI Agent 一键自动安装</h2>
+        <p>把下面整段提示词直接发给 <strong>Antigravity、Claude Code、Cursor、Codex、Windsurf</strong> 等任意带终端能力的 AI 助手，即可自动完成克隆、登录授权、安全传密、部署与验证：</p>
+        <pre><code>请帮我把开源项目 Nowen Note（弄文笔记）免费一键部署到我的 Cloudflare Workers 账号。请严格按以下步骤执行，全程用简体中文向我汇报：
+
+1. 检查环境：确认本机已安装 git、node（建议 20+）和 npm；如果缺少，给出明确安装指引并暂停。
+2. 获取代码：如果当前目录不是 nowen-note 仓库，浅克隆 main 分支：
+   git clone --depth 1 --branch main https://github.com/cropflre/nowen-note.git
+   进入 deploy/cloudflare 目录，执行 npm ci。
+3. 登录 Cloudflare：运行 npx wrangler whoami；未登录则运行 npx wrangler login 并提示我在浏览器确认授权。
+4. 安全传入密码：询问我 ADMIN_PASSWORD（至少 8 位）或帮我随机生成强密码；不要写入 Git，请写入系统临时文件（如 /tmp/nowen-cf-secrets.env，权限 600）。
+5. 执行部署：在 deploy/cloudflare 目录运行 npm run deploy -- --secrets-file /tmp/nowen-cf-secrets.env，完成后立即删除临时密码文件。
+6. 验证交付：请求生成网址的 /api/health 确认可用，并列出我的专属网址（*.workers.dev）、用户名 admin、初始密码及修改密码提示。</code></pre>
+        <h2>免费额度与功能边界</h2>
+        <table>
+          <thead><tr><th>项目</th><th>Cloudflare Workers 免费版</th><th>Docker / NAS 完整版</th></tr></thead>
+          <tbody>
+            <tr><td>服务器成本</td><td>0 元（Workers Free + 免费 SQLite DO）</td><td>自备电脑 / NAS / VPS</td></tr>
+            <tr><td>已支持功能</td><td>登录、笔记本、笔记、标签、知识树、全文搜索、附件上传下载</td><td>全量功能</td></tr>
+            <tr><td>附件上限</td><td>独立 SQLite 附件库内置 <strong>900 MB</strong> 写入保护，单次上传上限 <strong>8 MiB</strong></td><td>取决于本机磁盘或 S3 / R2</td></tr>
+            <tr><td>暂不支持</td><td>实时协作、插件、任务提醒、完整跨设备同步、备份恢复与外部 AI</td><td>全部支持</td></tr>
+          </tbody>
+        </table>
+        <div class="callout tip"><strong>额度说明</strong><span>达到存储上限或每日免费额度后，新增写入会暂停，已有数据不会丢失；每日额度在 UTC 00:00 自动重置。完整配置文档见 <a href="https://github.com/cropflre/nowen-note/blob/main/docs/tutorials/cloudflare-deploy.md" target="_blank" rel="noopener noreferrer">GitHub 教程文档 ↗</a>。</span></div>
+      `
+    },
+    {
       slug: 'offline-workspace', group: 'clients', title: '离线工作区与断网编辑',
       summary: '缓存完整工作区、正文与附件，断网继续工作，并理解恢复联网后的同步边界。',
       keywords: '离线 工作区 IndexedDB 断网 草稿 同步 冲突 附件 offline workspace', updated: '2026-08-20', time: '9 分钟',
@@ -222,7 +262,7 @@
   });
 
   note.popular = [
-    'quick-start', 'first-note', 'offline-workspace', 'desktop-folder-sync',
+    'quick-start', 'cloudflare-deploy', 'first-note', 'offline-workspace', 'desktop-folder-sync',
     'acl-restricted', 'object-storage', 'backup-restore-drill', 'attachment-diagnostics'
   ];
 })();
