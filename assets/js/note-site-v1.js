@@ -7,7 +7,7 @@
   const STORE = 'https://chromewebstore.google.com/detail/nowen-note-web-clipper/nglkodhfdbnfielchjpkjhenfaecafpg';
   const MS_STORE = 'https://apps.microsoft.com/detail/9MZ7Z6S39LL3';
   const APP_GALLERY = 'https://appgallery.huawei.com/app/detail?id=com.nowen.note';
-  const DOCS = APP + '/blob/v1.5.5/docs/tutorials/';
+  const DOCS = APP + '/blob/v1.6.4/docs/tutorials/';
   const SCREEN = 'assets/images/';
   const LOGO = 'assets/images/nowen-brand-icon.png';
   const platforms = [
@@ -99,15 +99,15 @@
       '<article><b>本地直接写，也能装到 NAS</b><p>不想折腾服务器就先装桌面版；家里有飞牛、绿联或旧电脑，Docker 几分钟就能跑起来，数据留在自己手里。</p></article>' +
       '<article><b>顺手记待办，按需叫出 AI</b><p>写完笔记顺手列几条待办，需要总结或改写时再接自己选的 AI 接口，不强迫联网。</p></article>' +
       '<article><b>电脑和手机接着写</b><p>Windows、macOS、Linux、Android 都有正式版，连上同一服务端就能同步看到改动。</p></article></div></section>' +
-      '<section class="note-section note-release-highlight"><div class="note-section-heading"><h2>v1.5.5 刚更新了什么</h2>' +
-      '<p>2026-11-09 正式发布，重点把多端同步通知、知识树冲突修复和桌面端启动恢复做扎实了。</p></div><div class="note-values">' +
-      '<article><b>Web / PC / Android 双向同步</b><p>在线时改进变更通知和打开中笔记的更新；两端同时改同一篇时保留双方正文，避免静默覆盖。</p></article>' +
-      '<article><b>知识树冲突修复</b><p>处理目录结构差异前先做预检和意图确认，减少跨设备首次引导状态不一致。</p></article>' +
-      '<article><b>桌面恢复更清楚</b><p>首次下载进度、本机登录恢复和后端启动失败重试都有更直白的提示与操作入口。</p></article>' +
-      '<article><b>编辑与分享细节</b><p>顺手修了 Word 粘贴图片、Markdown 换行展示和手机分享弹窗裁切问题。</p></article></div>' +
-      '<p class="note-fine">v1.5.5 已正式发布。实时同步需联网并连接同一服务端，弱网下不保证零延迟或零冲突。macOS GitHub 包未做 Apple 公证；升级前请先备份。Workspace / App Studio / 扩展平台 V3 留在 v1.6.0 规划。</p>' +
-      '<div class="note-inline-links">' + link('#/note/changelog', '查看 v1.5.5 详细更新 →', 'note-secondary') +
-      link(APP + '/releases/tag/v1.5.5', 'GitHub 正式发布 ↗', 'note-quiet', ' target="_blank" rel="noopener noreferrer"') + '</div></section>' +
+      '<section class="note-section note-release-highlight"><div class="note-section-heading"><h2>v1.6.4 更新亮点</h2>' +
+      '<p>这版更新了银行对账单导入、HTML 笔记、目录树和大库同步。</p></div><div class="note-values">' +
+      '<article><b>财务与订阅</b><p>导入银行 PDF／ZIP 对账单，写入前核对余额与交易合计，也能从历史流水识别订阅候选。</p></article>' +
+      '<article><b>HTML 与 Markdown</b><p>批量将 HTML 附件转成可编辑笔记，转换笔记格式前保留版本。Markdown 支持粘贴网页图文和 Word 图片。</p></article>' +
+      '<article><b>目录树与说说</b><p>从已打开的笔记定位到目录树。说说默认支持 18 张图片，上限可配置。</p></article>' +
+      '<article><b>大库首次同步</b><p>上传和确认遇到网络重置时会重试，升级会合并重复冲突，保留不同内容的历史。</p></article></div>' +
+      '<p class="note-fine">v1.6.4 已正式发布。多端同步需连接同一服务端和账号，升级前请备份数据库、附件和部署配置。</p>' +
+      '<div class="note-inline-links">' + link('#/note/changelog', '查看 v1.6.4 详细更新 →', 'note-secondary') +
+      link(APP + '/releases/tag/v1.6.4', 'GitHub 正式发布 ↗', 'note-quiet', ' target="_blank" rel="noopener noreferrer"') + '</div></section>' +
       '<section class="note-section"><div class="note-section-heading"><h2>真实软件界面</h2>' +
       '<p>下面都是正式版里直接截出来的画面，没有重新画概念图。</p></div><div class="note-shot-grid">' +
       '<figure>' + screenshot('note-desktop-editor.png', '桌面端目录树与富文本编辑界面') + '<figcaption>桌面端 · 左侧知识树，右侧正文、清单和代码块</figcaption></figure>' +
@@ -152,7 +152,8 @@
     if (selected === 'windows') body = '<p>推荐安装版，免安装需求可选择便携版。</p>' +
       buttonAsset('winSetup', '下载 Windows 安装版', true) +
       '<details><summary>其他版本：便携版</summary>' + buttonAsset('winPortable', '下载便携版', false) + '</details>' +
-      '<details><summary>Windows Lite 轻量版</summary>' + buttonAsset('winLiteSetup', '下载 Lite 安装版', false) + buttonAsset('winLitePortable', '下载 Lite 便携版', false) + '</details>' +
+      (x.winLiteSetup || x.winLitePortable ? '<details><summary>Windows Lite 轻量版</summary>' +
+      buttonAsset('winLiteSetup', '下载 Lite 安装版', false) + buttonAsset('winLitePortable', '下载 Lite 便携版', false) + '</details>' : '') +
       '<p class="note-fine">GitHub 直装 Windows EXE 未提供代码签名。也可' + link(MS_STORE, '查看 Microsoft Store', 'note-quiet', ' target="_blank" rel="noopener noreferrer"') + '（商店渠道独立更新）。</p>' +
       guide(DOCS + 'desktop.md', 'Windows 安装说明');
     if (selected === 'mac') body = '<p>请先在「苹果菜单 → 关于本机」查看芯片类型，再选择安装包。网页无法可靠判断你的 Mac 芯片。</p>' +
@@ -183,7 +184,7 @@
         buttonAsset('clipperEdgeZip', '下载 Edge ZIP', false) + buttonAsset('clipperFirefoxZip', '下载 Firefox ZIP', false) + '</details>' +
         guide(DOCS + 'clipper.md', '浏览器扩展配置教程');
     }
-    if (selected === 'fnos') body = '<p>适用于支持手动安装 FPK 的飞牛 fnOS。目前官方包主要适配 x86-64；其他架构先核对设备兼容性。</p>' +
+    if (selected === 'fnos') body = '<p>飞牛 fnOS 使用通用 FPK，支持 AMD64 和 ARM64。安装时 Docker 会按设备架构拉取对应镜像。</p>' +
       buttonAsset('fnosFpk', '下载 fnOS FPK', true) +
       '<ol><li>打开飞牛应用中心 → 设置 → 手动安装应用。</li><li>选择下载的 FPK，按安装向导配置。</li>' +
       '<li>首次安装可能需要拉取 Docker 镜像，请保持网络畅通。</li><li>启动后确认数据目录和备份策略，再配置公网 HTTPS。</li></ol>' +
@@ -198,7 +199,7 @@
       guide(DOCS + 'nas-deploy.md', '绿联 NAS 部署教程');
     if (selected === 'docker') {
       const ver = snapshot.release && snapshot.release.version;
-      const command = ver ? 'git clone --depth 1 --branch ' + ver + ' https://github.com/cropflre/nowen-note.git\ncd nowen-note\ndocker compose up -d' : '';
+      const command = ver ? 'git clone --depth 1 --branch ' + ver + ' https://github.com/cropflre/nowen-note.git\ncd nowen-note\nNOWEN_IMAGE_TAG=' + ver + ' docker compose up -d' : '';
       body = '<p>适用于服务器、群晖、威联通、绿联等支持 Docker Engine 与 Compose v2 的设备，官方镜像为 <code>cropflre/nowen-note</code>。</p>' +
         (command ? '<div class="note-code-head"><span>使用正式版 ' + esc(ver) + ' 的 Compose 配置</span><button type="button" data-copy-command>复制命令</button></div>' +
         '<pre class="note-code"><code>' + esc(command) + '</code></pre>' : '<p>暂时无法确认正式版标签，请先查看部署教程。</p>') +
@@ -206,7 +207,7 @@
         guide('#/note/nas', 'NAS 部署教程') + '　' + guide(DOCS + 'docker-deploy.md', 'Docker Compose 文档') + '　' + guide('#/note/cloudflare-deploy', 'Cloudflare 免费一键部署');
     }
     if (selected === 'ios') body = '<p>当前正式 Release 没有可直接分发的 iOS 安装包。</p>' +
-      link(APP + '/blob/v1.5.5/docs/iOS-Release.md', '了解 iOS 开发进展 ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"');
+      link(APP + '/blob/v1.6.4/docs/iOS-Release.md', '了解 iOS 开发进展 ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"');
     return header + '<div class="note-panel-body">' + body + '</div>';
   }
 
@@ -292,37 +293,45 @@
     });
   }
   function renderFeatures() {
-    frame('features', '<section class="note-heading"><span class="note-kicker">v1.5.5 功能说明</span><h1>同步更及时，交互更顺手</h1>' +
-      '<p>2026-11-09 正式发布：完善 Web、PC、Android 在线同步通知、冲突修复预检、桌面启动恢复和交互动效。Workspace、个人应用 Studio 与扩展平台 V3 仍规划在 v1.6.0。</p></section>' +
+    frame('features', '<section class="note-heading"><span class="note-kicker">v1.6.4 功能说明</span><h1>对账、编辑与同步更新</h1>' +
+      '<p>导入银行账单，编辑 HTML 笔记，在目录树中定位打开的笔记。</p></section>' +
       '<section class="note-section"><div class="note-section-heading"><h2>这次更新了什么？</h2>' +
       '<p>多端同步需要在线连接同一个服务端及账号；弱网和并发编辑仍可能有待处理冲突。</p></div><div class="note-feature-grid">' +
-      feature('双向实时同步', 'Web / PC / Android 在线变更通知、正在打开的笔记自动更新；并发编辑保留两端正文。', 'v1.5.5 正式发布', '', '#/note/changelog') +
-      feature('知识树冲突修复', '优化目录结构差异修复预检与用户操作意图校验，减少新手引导状态不一致。', 'v1.5.5 正式发布', '', '#/note/changelog') +
-      feature('桌面启动与恢复', '改善首次下载进度、本机账号登录恢复和后台失败后的重试体验。', 'v1.5.5 正式发布', '', '#/note/offline-workspace') +
-      feature('统一动效与响应式', '统一核心界面交互动效，修复窗口从窄到宽时的工作区布局恢复。', 'v1.5.5 正式发布', '', '#/note/changelog') +
-      feature('编辑器与分享', '修复 Word 粘贴图片、Markdown 换行展示与手机端分享弹窗裁切。', 'v1.5.5 正式发布', '', '#/note/attachments') +
-      feature('AI 标识与兼容性', '完善 AI 生成内容标识、个人日记授权接口、鸿蒙导出及历史数据库兼容。', 'v1.5.5 正式发布', '', '#/note/changelog') +
+      feature('对账单导入与订阅识别', '核对 PDF／ZIP 对账单后导入，支持去重、撤销，并从历史流水识别订阅候选。', 'v1.6.4 正式发布', '', '#/note/changelog') +
+      feature('HTML 笔记和图文粘贴', '将 HTML 附件批量转换为可编辑笔记，Markdown 支持粘贴网页图文和 Word 图片。', 'v1.6.4 正式发布', '', '#/note/attachments') +
+      feature('目录树定位与排序', '从笔记标签页或编辑器定位到目录树，置顶与手动排序适用于知识树、列表和公开笔记本。', 'v1.6.4 正式发布', '', '#/note/changelog') +
+      feature('首次同步和冲突恢复', '上传和确认遇到网络重置时重试，升级时合并重复冲突。', 'v1.6.4 正式发布', '', '#/note/sync-troubleshooting') +
+      feature('说说与离线模式', '说说默认支持 18 张图片。Android 和鸿蒙可以暂停同步或切换到独立本机空间。', 'v1.6.4 正式发布', '', '#/note/offline-workspace') +
+      feature('MCP 工具扩展', '在令牌授权范围内访问财务、说说、习惯、剪藏、日记、待办、版本与回收站。', 'v1.6.4 正式发布', '', '#/note/changelog') +
       '</div></section>' +
       '<section class="note-section"><div class="note-section-heading"><h2>日常写作与整理</h2></div><div class="note-feature-grid">' +
       feature('Markdown 与富文本', '选择合适的编辑方式，用统一知识树整理笔记。', '持续维护', 'note-desktop-editor.png', '#/note/advanced-content-blocks') +
       feature('手机随时记录', 'Android 客户端支持日常记录；跨设备访问需要正确配置服务端和账号。', '持续维护', 'note-mobile-editor.png', '#/note/quick-start') +
       feature('AI 辅助写作', '总结、改写与知识问答，模型由你选择，在线服务可能发送相关文本。', '持续维护', 'note-settings-ai.png', '#/note/ai') +
       '</div></section>');
-    document.title = 'Nowen Note v1.5.5 功能更新 · 多端同步与交互优化';
+    document.title = 'Nowen Note v1.6.4 功能更新 · 对账、编辑与同步';
   }
   function renderChangelog() {
     const seq = ++generation;
-    frame('changelog', '<section class="note-heading"><span class="note-kicker">v1.5.5 更新日志</span><h1>版本与更新</h1>' +
-      '<p>v1.5.5 于 2026-11-09 正式发布，支持的架构与安装包以 GitHub 实际 Release 附件为准。</p><div id="noteChangelogLive" aria-live="polite">' + meta() + '</div></section>' +
-      '<section class="note-section note-version-list"><article><span class="note-feature-label">v1.5.5 · 2026-11-09 · 正式发布</span><h2>多端同步与桌面体验稳定性更新</h2>' +
+    frame('changelog', '<section class="note-heading"><span class="note-kicker">v1.6.4 更新日志</span><h1>版本与更新</h1>' +
+      '<p>v1.6.4 已正式发布。各平台安装包与架构以 GitHub Release 为准。</p><div id="noteChangelogLive" aria-live="polite">' + meta() + '</div></section>' +
+      '<section class="note-section note-version-list"><article><span class="note-feature-label">v1.6.4 · 正式发布</span><h2>对账单、HTML 笔记与大库同步</h2>' +
+      '<p>可以核对并导入银行 PDF／ZIP 账单，从流水识别订阅候选，把 HTML 附件批量转成可编辑笔记。目录树支持从已打开的笔记定位，并统一置顶和排序规则。大库首次同步在连接重置后自动重试，升级时会合并重复冲突。</p>' +
+      '<p>说说默认支持 18 张图片。Android 和鸿蒙可以暂停同步或使用独立本机空间。MCP 新增财务、习惯、剪藏、日记、待办与版本回收站等能力。</p>' +
+      link(APP + '/releases/tag/v1.6.4', '查看 v1.6.4 正式 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
+      '<article><span class="note-feature-label">历史正式版</span><h2>v1.6.3 · 财务与写作副驾</h2>' +
+      '<p>新增财务与资产中心，写作副驾支持多种文档格式，超长富文本可以分段浏览与编辑。</p>' +
+      link(APP + '/releases/tag/v1.6.3', '查看 v1.6.3 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
+      '<article><span class="note-feature-label">历史正式版</span><h2>v1.6.2 · Office 文档与 NAS</h2>' +
+      '<p>新增 Word 和 PPT 编辑器，Excel 工作簿支持导入导出，飞牛使用 AMD64／ARM64 通用 FPK。</p>' +
+      link(APP + '/releases/tag/v1.6.2', '查看 v1.6.2 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
+      '<article><span class="note-feature-label">历史正式版 · 2026-11-09</span><h2>v1.5.5 · 多端同步与桌面稳定性</h2>' +
       '<p><strong>多端同步：</strong>改善 Web、PC、Android 在线双向同步通知和打开中笔记自动更新（#910）；并发编辑保留两端正文。<strong>目录与登录：</strong>加强知识树冲突修复预检及首次引导状态。<strong>桌面与界面：</strong>首次下载进度、登录和后端故障恢复，统一动效与窗口响应布局。<strong>编辑与兼容：</strong>修复 Word 图片粘贴、Markdown 换行、移动端分享弹窗及历史数据库兼容。</p>' +
       '<p class="note-fine">多端同步依赖在线连接同一服务端，并非所有场景无延迟或无冲突。macOS GitHub 包未签名或公证，Windows 直接下载 EXE 未签名；升级前请备份数据库、附件和配置。</p>' +
-      link(APP + '/releases/tag/v1.5.5', '查看 v1.5.5 正式 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
-      '<article><span class="note-feature-label">上一正式版 · 2026-11-02</span><h2>v1.5.4 · AI 与离线体验</h2>' +
+      link(APP + '/releases/tag/v1.5.5', '查看 v1.5.5 历史 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
+      '<article><span class="note-feature-label">历史正式版 · 2026-11-02</span><h2>v1.5.4 · AI 与离线体验</h2>' +
       '<p>AI 修改建议先预览再确认、Markdown 章节折叠、原图与附件恢复、桌面完整版 NAS 离线副本和 DOCX 1GB 导入。</p>' +
       link(APP + '/releases/tag/v1.5.4', '查看 v1.5.4 历史 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
-      '<article><span class="note-feature-label">下一阶段 · v1.6.0 规划</span><h2>Workspace · App Studio · 扩展平台 V3</h2>' +
-      '<p>完整 Workspace、个人应用 Studio 和扩展平台 V3 不属于 v1.5.5 已交付功能。</p></article>' +
       '<article><span class="note-feature-label">历史正式版 · 2026-10-23</span><h2>v1.5.3</h2>' +
       '<p>收藏搜索、图片转存、解除加密及节假日日历等能力。</p>' +
       link(APP + '/releases/tag/v1.5.3', '查看 v1.5.3 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article></section>' +
@@ -330,7 +339,7 @@
       link('#/note/backup-restore-drill', '备份与恢复教程 →', 'note-secondary') + '</section>' +
       '<section class="note-section">' + link(APP + '/blob/main/CHANGELOG.md', '完整历史更新日志 ↗', 'note-quiet', ' target="_blank" rel="noopener noreferrer"') +
       '　' + link('#/note/download', '下载最新公开正式版 →', 'note-cta') + '</section>');
-    document.title = 'Nowen Note v1.5.5 更新日志 · 版本与更新';
+    document.title = 'Nowen Note v1.6.4 更新日志 · 版本与更新';
     R.load(function (releaseState) {
       if (generation !== seq || !document.getElementById('noteChangelogLive')) return;
       snapshot = releaseState;
