@@ -3,7 +3,7 @@
 <title>Nowen Note（弄文笔记）· 开源 Markdown 笔记与自托管知识库</title>
 <meta name="description" content="Nowen Note（弄文笔记）是一款开源、可自托管的笔记与知识管理工具，支持 Markdown、富文本、AI 写作、任务管理、Windows、Mac、Android 与 NAS / Docker 部署。" />
 <link rel="canonical" href="https://nowen.cn/note/" />
-<meta property="og:title" content="Nowen Note v1.5.5 · 多端同步与桌面稳定性" /><meta property="og:type" content="website" />
+<meta property="og:title" content="Nowen Note v1.6.4 · 对账、编辑与同步" /><meta property="og:type" content="website" />
 <meta property="og:url" content="https://nowen.cn/note/" />
 <meta property="og:image" content="https://nowen.cn/assets/images/note-desktop-tree.png" />
 <link rel="stylesheet" href="../assets/css/help-v2.css" /><link rel="stylesheet" href="../assets/css/note-site-v1.css" /><link rel="stylesheet" href="../assets/css/nowen-ui-v2.css" /><link rel="stylesheet" href="../assets/css/site-icp.css" />
@@ -12,21 +12,21 @@
 </head>
 <body><main class="note-site">
 <nav class="note-navigation"><a href="../#/">← 返回首页</a><div class="note-nav-items"><a class="is-current" href="../#/note">产品介绍</a><a href="../#/note/download">下载中心</a><a href="../#/note/tutorials">教程</a><a href="https://community.nowen.cn" target="_blank" rel="noopener noreferrer">弄文社区 ↗</a></div></nav>
-<header class="note-hero"><div class="note-hero-text"><span class="note-kicker">弄文笔记 · 开源自托管</span><h1>Nowen Note 弄文笔记</h1><p>写篇笔记，存点资料。家里有 NAS，也能装一份。v1.5.5 已正式发布：完善 Web / PC / Android 双向同步、知识树冲突恢复与桌面启动恢复。已镜像到 R2 的安装包优先使用 download.nowen.cn 分发，GitHub 原站保留备用。</p>
-<div class="note-actions"><a class="note-cta" href="../#/note/download">下载 Nowen Note</a><a class="note-secondary" href="../#/note/nas">查看部署教程</a><a class="note-quiet" href="https://github.com/cropflre/nowen-note/releases/tag/v1.5.5">GitHub Release ↗</a></div></div>
+<header class="note-hero"><div class="note-hero-text"><span class="note-kicker">弄文笔记 · 开源自托管</span><h1>Nowen Note 弄文笔记</h1><p>写篇笔记，存点资料。家里有 NAS，也能装一份。v1.6.4 已正式发布，新增银行对账单导入、HTML 附件转笔记和目录树定位，并改善大库首次同步。已镜像到 R2 的安装包优先使用 download.nowen.cn 分发，GitHub 原站保留备用。</p>
+<div class="note-actions"><a class="note-cta" href="../#/note/download">下载 Nowen Note</a><a class="note-secondary" href="../#/note/nas">查看部署教程</a><a class="note-quiet" href="https://github.com/cropflre/nowen-note/releases/tag/v1.6.4">GitHub Release ↗</a></div></div>
 <div class="note-hero-art"><img src="../assets/images/note-desktop-tree.png" alt="Nowen Note 正式版桌面端目录树与 Markdown 笔记界面" width="1440" height="900" /></div></header>
-<section class="note-section"><div class="note-section-heading"><span>v1.5.5 · 2026-11-09 正式发布</span><h2>多端同步与桌面稳定性提升</h2><p>重点修复同步可靠性与日常操作问题，保留现有知识管理和 AI 功能。</p></div>
-<div class="note-values"><article><b>多端同步</b><p>在线双向同步通知与打开中笔记更新，并发编辑保留两端内容。</p></article>
-<article><b>知识树冲突修复</b><p>增强目录结构冲突处理的安全预检与用户确认流程。</p></article>
-<article><b>桌面恢复</b><p>优化首次下载进度、本地登录恢复和失败重试。</p></article>
-<article><b>交互与编辑</b><p>统一动效、响应式布局，修复 Word 粘贴图片与手机分享弹窗问题。</p></article></div>
-<p class="note-fine">实时同步依赖同一服务端、账号及在线网络；真实并发冲突仍可能需要处理。升级前备份数据库、附件与配置。macOS 未签名或公证；Windows GitHub 直装 EXE 未签名。Workspace、App Studio 与扩展平台 V3 继续规划在 v1.6.0。</p>
-<p><a class="note-secondary" href="../#/note/changelog">查看 v1.5.5 更新 →</a> <a class="note-secondary" href="https://github.com/cropflre/nowen-note/releases/tag/v1.5.5">GitHub 正式 Release ↗</a></p></section>
+<section class="note-section"><div class="note-section-heading"><span>v1.6.4 · 正式发布</span><h2>对账、编辑与同步更新</h2></div>
+<div class="note-values"><article><b>财务与订阅</b><p>导入银行 PDF／ZIP 对账单，写入前核对余额与交易合计，也能从历史流水识别订阅候选。</p></article>
+<article><b>HTML 与 Markdown</b><p>批量将 HTML 附件转成可编辑笔记，转换笔记格式前保留版本。Markdown 支持粘贴网页图文和 Word 图片。</p></article>
+<article><b>目录树与说说</b><p>从已打开的笔记定位到目录树。说说默认支持 18 张图片，上限可配置。</p></article>
+<article><b>大库首次同步</b><p>上传和确认遇到网络重置时会重试，升级会合并重复冲突，保留不同内容的历史。</p></article></div>
+<p class="note-fine">实时同步依赖同一服务端、账号及在线网络；真实并发冲突仍可能需要处理。升级前备份数据库、附件与配置。macOS 未签名或公证；Windows GitHub 直装 EXE 未签名。</p>
+<p><a class="note-secondary" href="../#/note/changelog">查看 v1.6.4 更新 →</a> <a class="note-secondary" href="https://github.com/cropflre/nowen-note/releases/tag/v1.6.4">GitHub 正式 Release ↗</a></p></section>
 <section class="note-section"><div class="note-section-heading"><h2>一个地方，管理笔记、知识与待办</h2></div>
 <div class="note-values">
 <article><b>Markdown 和富文本</b><p>自由记录，使用知识树分类与管理内容。</p></article>
 <article><b>AI 辅助写作</b><p>配置自己选择的 AI 服务，辅助整理和查找信息。</p></article>
-<article><b>NAS / Docker 自托管</b><p>数据放在可控制的设备上，支持备份与恢复。</p></article>
+<article><b>NAS / Docker 自托管</b><p>数据放在可控制的设备上，支持备份与恢复。飞牛通用 FPK 支持 AMD64 和 ARM64。</p></article>
 <article><b>多端访问</b><p>Web、Windows、macOS、Linux 与 Android；服务端同步需要主动配置。</p></article></div></section>
 <section class="note-section"><h2>准备开始？</h2><p>新用户建议先在下载中心选择对应设备。桌面端可直接本地使用；多端共同访问需要连接相同服务器与账号。</p><a class="note-cta" href="../#/note/download">选择安装方式 →</a> <a class="note-secondary" href="../#/note/quick-start">5 分钟入门 →</a></section>
 <footer class="note-site-footer"><span>NOWEN 开源实验室</span><a href="../privacy/">Windows 隐私政策</a><a href="https://community.nowen.cn" target="_blank" rel="noopener noreferrer">弄文社区 ↗</a><a href="../#/note/community">其他支持渠道</a></footer>
