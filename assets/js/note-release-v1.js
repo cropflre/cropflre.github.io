@@ -47,6 +47,8 @@
     if (/^Nowen-Note-Lite-v?\d+\.\d+\.\d+-amd64\.deb$/i.test(name)) return 'linuxLiteDeb';
     if (/^Nowen-Note-v?\d+\.\d+\.\d+\.apk$/i.test(name)) return 'androidApk';
     if (/^nowen-note-v?\d+\.\d+\.\d+(?:-fpk-r\d+)?\.fpk$/i.test(name)) return 'fnosFpk';
+    if (/^nowen-note-native-v?\d+\.\d+\.\d+-x86_64\.fpk$/i.test(name)) return 'fnosNativeX64';
+    if (/^nowen-note-native-v?\d+\.\d+\.\d+-arm64\.fpk$/i.test(name)) return 'fnosNativeArm64';
     if (/^amd64_io\.nowen\.note_\d+\.\d+\.\d+\.\d+\.upk$/i.test(name)) return 'ugosAmd64';
     if (/^arm64_io\.nowen\.note_\d+\.\d+\.\d+\.\d+\.upk$/i.test(name)) return 'ugosArm64';
     if (/^Nowen-Note-Lite-v?\d+\.\d+\.\d+-setup\.exe$/i.test(name)) return 'winLiteSetup';
