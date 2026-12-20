@@ -7,7 +7,7 @@
   const STORE = 'https://chromewebstore.google.com/detail/nowen-note-web-clipper/nglkodhfdbnfielchjpkjhenfaecafpg';
   const MS_STORE = 'https://apps.microsoft.com/detail/9MZ7Z6S39LL3';
   const APP_GALLERY = 'https://appgallery.huawei.com/app/detail?id=com.nowen.note';
-  const DOCS = APP + '/blob/v1.6.5/docs/tutorials/';
+  const DOCS = APP + '/blob/v1.6.6/docs/tutorials/';
   const SCREEN = 'assets/images/';
   const LOGO = 'assets/images/nowen-brand-icon.png';
   const platforms = [
@@ -99,15 +99,15 @@
       '<article><b>本地直接写，也能装到 NAS</b><p>不想折腾服务器就先装桌面版；家里有飞牛、绿联或旧电脑，Docker 几分钟就能跑起来，数据留在自己手里。</p></article>' +
       '<article><b>顺手记待办，按需叫出 AI</b><p>写完笔记顺手列几条待办，需要总结或改写时再接自己选的 AI 接口，不强迫联网。</p></article>' +
       '<article><b>电脑和手机接着写</b><p>Windows、macOS、Linux、Android 都有正式版，连上同一服务端就能同步看到改动。</p></article></div></section>' +
-      '<section class="note-section note-release-highlight"><div class="note-section-heading"><h2>v1.6.5 更新亮点</h2>' +
-      '<p>这版可以边写 Markdown 边看排版，也能用桌面小窗随手记。飞牛新增免 Docker 安装包。</p></div><div class="note-values">' +
-      '<article><b>Markdown 行内预览</b><p>标题、列表和引用边写边预览，光标所在行仍显示源码。</p></article>' +
-      '<article><b>脑图与流程图</b><p>新增流程图、模板和节点附件。脑图可以单独分享，并为访客设置权限。</p></article>' +
-      '<article><b>桌面速记与待办</b><p>从托盘或快捷键唤出速记小窗；桌面待办可以置顶，安卓和鸿蒙可添加待办小组件。</p></article>' +
-      '<article><b>飞牛免 Docker 安装</b><p>飞牛新增已签名的原生 FPK，按 AMD64 或 ARM64 选择，原 Docker 版继续提供。</p></article></div>' +
-      '<p class="note-fine">v1.6.5 已正式发布。多端同步需连接同一服务端和账号，升级前请备份数据库、附件和部署配置。</p>' +
-      '<div class="note-inline-links">' + link('#/note/changelog', '查看 v1.6.5 详细更新 →', 'note-secondary') +
-      link(APP + '/releases/tag/v1.6.5', 'GitHub 正式发布 ↗', 'note-quiet', ' target="_blank" rel="noopener noreferrer"') + '</div></section>' +
+      '<section class="note-section note-release-highlight"><div class="note-section-heading"><h2>v1.6.6 更新亮点</h2>' +
+      '<p>这版重点改善笔记保存、跨设备同步和小屏操作。</p></div><div class="note-values">' +
+      '<article><b>减少冲突副本</b><p>打开未编辑的富文本笔记不再触发保存，减少多端误报冲突和多余副本。</p></article>' +
+      '<article><b>移动端与待办</b><p>待办日历更紧凑，精简模式可切换工作区；鸿蒙修复 PDF 附件预览问题。</p></article>' +
+      '<article><b>多语言与 MCP</b><p>新增繁体中文、日语和韩语；ChatGPT 网页版可通过 OAuth 按笔记本授权。</p></article>' +
+      '<article><b>飞牛通用 Docker 包</b><p>本版仅提供支持 AMD64、ARM64 的 Docker FPK，不再提供原生 FPK。</p></article></div>' +
+      '<p class="note-fine">v1.6.6 已正式发布。多端同步需连接同一服务端和账号，升级前请备份数据库、附件和部署配置。</p>' +
+      '<div class="note-inline-links">' + link('#/note/changelog', '查看 v1.6.6 详细更新 →', 'note-secondary') +
+      link(APP + '/releases/tag/v1.6.6', 'GitHub 正式发布 ↗', 'note-quiet', ' target="_blank" rel="noopener noreferrer"') + '</div></section>' +
       '<section class="note-section"><div class="note-section-heading"><h2>真实软件界面</h2>' +
       '<p>下面都是正式版里直接截出来的画面，没有重新画概念图。</p></div><div class="note-shot-grid">' +
       '<figure>' + screenshot('note-desktop-editor.png', '桌面端目录树与富文本编辑界面') + '<figcaption>桌面端 · 左侧知识树，右侧正文、清单和代码块</figcaption></figure>' +
@@ -143,7 +143,7 @@
     if (selected === 'harmony') return '<div class="note-panel-head"><h2>HarmonyOS</h2></div>' +
       '<div class="note-panel-body"><p>适用于运行 HarmonyOS 5 及以上版本的手机和平板。</p>' +
       link(APP_GALLERY, '在华为应用市场下载', 'note-cta') +
-      '<p class="note-fine">也可在设备的华为应用市场搜索「弄文笔记」安装。</p></div>';
+      '<p class="note-fine">也可在设备的华为应用市场搜索「弄文笔记」。鸿蒙走华为应用市场独立发布，可安装版本以商店为准。</p></div>';
     if (!snapshot.release) return '<div class="note-panel-body"><p>暂时无法确认正式版安装包，请使用下方 GitHub Releases 备用入口。接口故障不代表没有安装包。</p></div>';
     const x = R.matrix(snapshot.release);
     const header = '<div class="note-panel-head"><h2>' + esc(platforms.find(function (p) { return p[0] === selected; })[1]) +
@@ -301,29 +301,34 @@
     });
   }
   function renderFeatures() {
-    frame('features', '<section class="note-heading"><span class="note-kicker">v1.6.5 功能说明</span><h1>Markdown 行内预览、脑图与桌面工具</h1>' +
-      '<p>边写边看 Markdown 排版，用脑图画流程，或打开桌面小窗随手记。</p></section>' +
+    frame('features', '<section class="note-heading"><span class="note-kicker">v1.6.6 功能说明</span><h1>同步、编辑与移动端更新</h1>' +
+      '<p>更少的多余保存和冲突副本，小屏更易用。</p></section>' +
       '<section class="note-section"><div class="note-section-heading"><h2>这次更新了什么？</h2>' +
-      '<p>多端同步需要在线连接同一个服务端及账号；弱网和并发编辑仍可能有待处理冲突。</p></div><div class="note-feature-grid">' +
-      feature('Markdown 行内实时预览', '标题、列表、引用和行内格式就地渲染。支持笔记回跳和块与章节嵌入。', 'v1.6.5 正式发布', '', '#/note/changelog') +
-      feature('划词批注和快捷栏', 'HTML 笔记与 Markdown 预览态支持划词批注，选区快捷栏可以固定或拖动。', 'v1.6.5 正式发布', '', '#/note/attachments') +
-      feature('脑图和流程图', '使用模板画流程图、为节点添加附件，或单独分享脑图并设置访问权限。', 'v1.6.5 正式发布', '', '#/note/changelog') +
-      feature('同步和附件修复', '修复回收站操作、附件同步和冲突反复重试；桌面端可以用本机应用打开附件副本。', 'v1.6.5 正式发布', '', '#/note/sync-troubleshooting') +
-      feature('桌面小窗和手机小组件', '在桌面快捷呼出速记小窗或置顶待办，安卓和鸿蒙可添加桌面待办小组件。', 'v1.6.5 正式发布', '', '#/note/offline-workspace') +
-      feature('扩展平台 API V4', '扩展平台升级至 API V4，新增社区投稿入口。微信公众号文章可通过浏览器剪藏后分组。', 'v1.6.5 正式发布', '', '#/note/changelog') +
+      '<p>多端同步需要在线连接同一服务端及账号。</p></div><div class="note-feature-grid">' +
+      feature('保存与同步', '减少未编辑时的多余保存和冲突副本，修复旧响应覆盖当前目录的问题。', 'v1.6.6 正式发布', '', '#/note/sync-troubleshooting') +
+      feature('笔记排版', '支持账号级排版、分级标题和中文首行缩进。', 'v1.6.6 正式发布', '', '#/note/changelog') +
+      feature('跨空间整理', '支持按目录复制或移动完整笔记树；附件支持 S3 直链预览。', 'v1.6.6 正式发布', '', '#/note/attachments') +
+      feature('小屏与移动端', '待办日历更紧凑，移动端精简模式可切换工作区，并修复鸿蒙 PDF 附件预览。', 'v1.6.6 正式发布', '', '#/note/quick-start') +
+      feature('多语言', '新增繁体中文、日语和韩语。', 'v1.6.6 正式发布', '', '#/note/changelog') +
+      feature('ChatGPT OAuth', '连接后可按笔记本授权，不必把管理员密码填到 AI 客户端。', 'v1.6.6 正式发布', '', '#/note/changelog') +
       '</div></section>' +
       '<section class="note-section"><div class="note-section-heading"><h2>日常写作与整理</h2></div><div class="note-feature-grid">' +
       feature('Markdown 与富文本', '选择合适的编辑方式，用统一知识树整理笔记。', '持续维护', 'note-desktop-editor.png', '#/note/advanced-content-blocks') +
       feature('手机随时记录', 'Android 客户端支持日常记录；跨设备访问需要正确配置服务端和账号。', '持续维护', 'note-mobile-editor.png', '#/note/quick-start') +
       feature('AI 辅助写作', '总结、改写与知识问答，模型由你选择，在线服务可能发送相关文本。', '持续维护', 'note-settings-ai.png', '#/note/ai') +
       '</div></section>');
-    document.title = 'Nowen Note v1.6.5 功能更新 · Markdown、脑图与桌面小窗';
+    document.title = 'Nowen Note v1.6.6 功能更新 · 同步、编辑与移动端';
   }
   function renderChangelog() {
     const seq = ++generation;
-    frame('changelog', '<section class="note-heading"><span class="note-kicker">v1.6.5 更新日志</span><h1>版本与更新</h1>' +
-      '<p>v1.6.5 已正式发布。各平台安装包与架构以 GitHub Release 为准。</p><div id="noteChangelogLive" aria-live="polite">' + meta() + '</div></section>' +
-      '<section class="note-section note-version-list"><article><span class="note-feature-label">v1.6.5 · 正式发布</span><h2>行内预览、脑图与桌面效率</h2>' +
+    frame('changelog', '<section class="note-heading"><span class="note-kicker">v1.6.6 更新日志</span><h1>版本与更新</h1>' +
+      '<p>v1.6.6 已正式发布。各平台安装包与架构以 GitHub Release 为准。</p><div id="noteChangelogLive" aria-live="polite">' + meta() + '</div></section>' +
+      '<section class="note-section note-version-list"><article><span class="note-feature-label">v1.6.6 · 正式发布</span><h2>同步、编辑与移动端更新</h2>' +
+      '<p><strong>同步与保存：</strong>减少打开笔记时的多余保存和冲突副本，修复切换笔记时旧响应覆盖当前目录的问题。</p>' +
+      '<p><strong>编辑与附件：</strong>新增笔记排版、中文首行缩进、按目录跨空间复制与移动，并支持 S3 直链预览。</p>' +
+      '<p><strong>移动端与部署：</strong>待办日历适配小屏，精简模式支持切换工作区；新增繁中、日语、韩语。飞牛只保留 Docker 通用 FPK。</p>' +
+      link(APP + '/releases/tag/v1.6.6', '查看 v1.6.6 正式 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
+      '<article><span class="note-feature-label">v1.6.5 · 历史正式版</span><h2>行内预览、脑图与桌面效率</h2>' +
       '<p><strong>编辑器：</strong>Markdown 行内实时预览、笔记回跳和块与章节嵌入；HTML 笔记和 Markdown 预览态支持划词批注。修复自动保存时丢字、分屏误写和富文本块拖拽问题。</p>' +
       '<p><strong>脑图与待办：</strong>脑图新增流程图、模板、节点附件和独立分享。桌面新增速记与待办小窗，安卓与鸿蒙新增待办小组件。财务支持二级分类和一级分类汇总。</p>' +
       '<p><strong>扩展、同步与安装：</strong>扩展平台升级至 API V4，微信公众号文章可通过浏览器剪藏；修复回收站、附件和冲突重试等同步问题。飞牛新增已签名的 AMD64、ARM64 免 Docker 原生 FPK。</p>' +
@@ -352,7 +357,7 @@
       link('#/note/backup-restore-drill', '备份与恢复教程 →', 'note-secondary') + '</section>' +
       '<section class="note-section">' + link(APP + '/blob/main/CHANGELOG.md', '完整历史更新日志 ↗', 'note-quiet', ' target="_blank" rel="noopener noreferrer"') +
       '　' + link('#/note/download', '下载最新公开正式版 →', 'note-cta') + '</section>');
-    document.title = 'Nowen Note v1.6.5 更新日志 · 版本与更新';
+    document.title = 'Nowen Note v1.6.6 更新日志 · 版本与更新';
     R.load(function (releaseState) {
       if (generation !== seq || !document.getElementById('noteChangelogLive')) return;
       snapshot = releaseState;
