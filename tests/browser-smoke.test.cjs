@@ -75,21 +75,22 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
     try {
       await page.goto(base + '/#/note/download',{waitUntil:'domcontentloaded'});
       await page.locator('#noteReleaseMeta strong').waitFor({timeout:15000});
-      assert.match(await page.locator('#noteReleaseMeta').innerText(),/v1\.6\.5/);
+      assert.match(await page.locator('#noteReleaseMeta').innerText(),/v1\.6\.6/);
       await page.getByRole('tab',{name:'macOS'}).click();
       assert.equal(await page.locator('a[href$="-arm64.dmg"]').count(),1);
       assert.equal(await page.locator('a[href$="-x64.dmg"]').count(),1);
       await page.getByRole('tab',{name:'Windows'}).click();
-      assert.equal(await page.locator('a[href$="Nowen-Note-1.6.5-setup.exe"]').count(),1);
+      assert.equal(await page.locator('a[href$="Nowen-Note-1.6.6-setup.exe"]').count(),1);
       assert.equal(await page.getByText('Windows Lite 轻量版',{exact:true}).count(),0);
       await page.locator('summary').first().click();
-      assert.equal(await page.locator('a[href$="Nowen-Note-1.6.5-portable.exe"]').count(),1);
+      assert.equal(await page.locator('a[href$="Nowen-Note-1.6.6-portable.exe"]').count(),1);
       await page.getByRole('tab',{name:'绿联 UGOS'}).click();
-      assert.equal(await page.locator('a[href$=".upk"]').count(),2);
+      assert.equal(await page.locator('a[href$=".upk"]').count(),0);
+      assert.match(await page.locator('.note-platform-panel').innerText(),/未提供 UGOS UPK/);
       await page.getByRole('tab',{name:'飞牛 fnOS'}).click();
-      assert.equal(await page.locator('a[href$=".fpk"]').count(),3);
-      assert.equal(await page.getByRole('link',{name:/AMD64 原生 FPK/}).count(),1);
-      assert.equal(await page.getByRole('link',{name:/ARM64 原生 FPK/}).count(),1);
+      assert.equal(await page.locator('a[href$=".fpk"]').count(),1);
+      assert.equal(await page.getByRole('link',{name:/AMD64 原生 FPK/}).count(),0);
+      assert.equal(await page.getByRole('link',{name:/ARM64 原生 FPK/}).count(),0);
       await page.getByRole('tab',{name:'Android'}).click();
       assert.equal(await page.locator('a[href$=".apk"]').count(),1);
       await page.getByRole('tab',{name:'Android'}).press('ArrowRight');
@@ -98,8 +99,8 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       await page.getByRole('tab',{name:'浏览器插件'}).click();
       assert.equal(await page.locator('a[href*="chromewebstore.google.com"]').count(),1);
       await page.getByRole('tab',{name:'Docker / NAS'}).click();
-      assert.match(await page.locator('.note-code').innerText(),/--branch v1\.6\.5/);
-      assert.match(await page.locator('.note-code').innerText(),/NOWEN_IMAGE_TAG=v1\.6\.5 docker compose/);
+      assert.match(await page.locator('.note-code').innerText(),/--branch v1\.6\.6/);
+      assert.match(await page.locator('.note-code').innerText(),/NOWEN_IMAGE_TAG=v1\.6\.6 docker compose/);
       await page.goto(base + '/#/note/quick-start');
       assert.match(await page.locator('h1').first().innerText(),/快速|上手|入门/);
       await page.goto(base + '/#/reader/quick-start');
@@ -108,38 +109,38 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       assert.ok((await page.locator('.guide-grid').count())===1);
       await page.goto(base + '/#/note');
       assert.match(await page.locator('h1').innerText(),/Nowen Note 弄文笔记/);
-      assert.match(await page.locator('.note-release-highlight').innerText(),/v1\.6\.5 更新亮点/);
+      assert.match(await page.locator('.note-release-highlight').innerText(),/v1\.6\.6 更新亮点/);
       assert.deepEqual(errors,[]);
     } finally { await browser.close(); }
   });
 }
-test('Chromium: verified R2 manifest selects CDN and preserves GitHub fallback and UGOS UPK',async()=>{
+test('Chromium: verified R2 manifest selects CDN and preserves GitHub fallback without listing absent UGOS UPK',async()=>{
   const browser=await chromium.launch({headless:true});
   const page=await browser.newPage();
   const raw=JSON.parse(await fs.readFile(path.join(root,'assets/data/nowen-note-stable.json'),'utf8'));
   const allowNames=[
-    'Nowen-Note-1.6.5-setup.exe','Nowen-Note-1.6.5-arm64.dmg','Nowen-Note-1.6.5-x64.dmg',
-    'Nowen-Note-1.6.5-x86_64.AppImage','Nowen-Note-1.6.5-amd64.deb','Nowen-Note-1.6.5.apk',
-    'nowen-note-1.6.5.fpk',
+    'Nowen-Note-1.6.6-setup.exe','Nowen-Note-1.6.6-arm64.dmg','Nowen-Note-1.6.6-x64.dmg',
+    'Nowen-Note-1.6.6-x86_64.AppImage','Nowen-Note-1.6.6-amd64.deb','Nowen-Note-1.6.6.apk',
+    'nowen-note-1.6.6.fpk',
     'nowen-clipper-0.5.0-edge.zip','nowen-clipper-0.5.0-firefox.zip','nowen-clipper-0.5.0.zip'
   ];
-  const manifest={schema:1,version:'v1.6.5',assets:allowNames.map(name=>({
+  const manifest={schema:1,version:'v1.6.6',assets:allowNames.map(name=>({
     name,size:raw.assets.find(a=>a.name===name).size
   }))};
   await page.route('https://api.github.com/repos/cropflre/nowen-note/releases/latest',fakeApi);
-  await page.route('https://download.nowen.cn/v1.6.5/manifest.json',route=>route.fulfill({
+  await page.route('https://download.nowen.cn/v1.6.6/manifest.json',route=>route.fulfill({
     status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},
     body:JSON.stringify(manifest)
   }));
   try{
     await page.goto(base+'/#/note/download');
     await page.getByRole('tab',{name:'Windows'}).click();
-    await page.locator('a[href="https://download.nowen.cn/v1.6.5/Nowen-Note-1.6.5-setup.exe"]').waitFor();
-    assert.ok(await page.locator('a[href="https://github.com/cropflre/nowen-note/releases/download/v1.6.5/Nowen-Note-1.6.5-setup.exe"]').count()>0);
+    await page.locator('a[href="https://download.nowen.cn/v1.6.6/Nowen-Note-1.6.6-setup.exe"]').waitFor();
+    assert.ok(await page.locator('a[href="https://github.com/cropflre/nowen-note/releases/download/v1.6.6/Nowen-Note-1.6.6-setup.exe"]').count()>0);
     await page.getByRole('tab',{name:'飞牛 fnOS'}).click();
-    assert.ok(await page.locator('a[href="https://download.nowen.cn/v1.6.5/nowen-note-1.6.5.fpk"]').count()>0);
+    assert.ok(await page.locator('a[href="https://download.nowen.cn/v1.6.6/nowen-note-1.6.6.fpk"]').count()>0);
     await page.getByRole('tab',{name:'绿联 UGOS'}).click();
-    assert.equal(await page.locator('a[href$=".upk"]').count(),2);
+    assert.equal(await page.locator('a[href$=".upk"]').count(),0);
     assert.equal(await page.locator('a[href*="download.nowen.cn"][href$=".upk"]').count(),0);
   }finally{await browser.close();}
 });
@@ -193,17 +194,17 @@ test('Chromium: responsive no overflow on all required widths', async () => {
     }
   } finally { await browser.close(); }
 });
-test('Chromium: newer formal release with missing assets never reuses v1.6.5 downloads',async()=>{
+test('Chromium: newer formal release with missing assets never reuses v1.6.6 downloads',async()=>{
   const browser=await chromium.launch({headless:true});
   const page=await browser.newPage();
-  const release={tag_name:'v1.6.6',published_at:'2026-12-15T00:00:00Z',
-    html_url:'https://github.com/cropflre/nowen-note/releases/tag/v1.6.6',
+  const release={tag_name:'v1.6.7',published_at:'2026-12-15T00:00:00Z',
+    html_url:'https://github.com/cropflre/nowen-note/releases/tag/v1.6.7',
     draft:false,prerelease:false,assets:[]};
   await page.route('https://api.github.com/repos/cropflre/nowen-note/releases/latest',route=>
     route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(release)}));
   try {
     await page.goto(base+'/#/note/download');
-    await page.locator('#noteReleaseMeta strong').getByText('v1.6.6').waitFor({timeout:15000});
+    await page.locator('#noteReleaseMeta strong').getByText('v1.6.7').waitFor({timeout:15000});
     assert.equal(await page.locator('.note-platform-panel a[href$="-setup.exe"]').count(),0);
     assert.match(await page.locator('.note-platform-panel').innerText(),/未提供安装包/);
   } finally {await browser.close();}
