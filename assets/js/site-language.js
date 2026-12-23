@@ -3,69 +3,82 @@
 (() => {
   'use strict';
   const KEY = 'nowen-site-language';
-  const supported = ['zh-CN', 'en'];
-  const url = new URL(location.href);
+  const languages = [
+    ['zh-CN','简中','简体中文'],['zh-TW','繁中','繁體中文'],['en','EN','English'],['ja','日本語','日本語'],['ko','한국어','한국어']
+  ];
+  const supported=languages.map(row=>row[0]);
+  const catalogs={
+    en:window.NOWEN_SITE_EN,'zh-TW':window.NOWEN_SITE_ZH_TW,ja:window.NOWEN_SITE_JA,ko:window.NOWEN_SITE_KO
+  };
+  const guides={
+    en:window.NOWEN_GUIDES_EN,'zh-TW':window.NOWEN_GUIDES_ZH_TW,ja:window.NOWEN_GUIDES_JA,ko:window.NOWEN_GUIDES_KO
+  };
+  function normalize(value) {
+    if(!value) return null;
+    const tag=value.toLowerCase();
+    if (/^zh-(?:tw|hk|mo|hant)(?:-|$)/.test(tag)) return 'zh-TW';
+    if (/^zh(?:-|$)/.test(tag)) return 'zh-CN';
+    if (/^en(?:-|$)/.test(tag)) return 'en';
+    if (/^ja(?:-|$)/.test(tag)) return 'ja';
+    if (/^ko(?:-|$)/.test(tag)) return 'ko';
+    return null;
+  }
+  const url=new URL(location.href);
   let saved;
-  try { saved = localStorage.getItem(KEY); } catch {}
-  const requested = url.searchParams.get('lang');
-  const preferred = navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'zh-CN';
-  const locale = supported.includes(requested) ? requested : supported.includes(saved) ? saved : preferred;
-  try { localStorage.setItem(KEY, locale); } catch {}
-  document.documentElement.lang = locale;
-  const isEnglish = locale === 'en';
-  const en = Object.assign(Object.create(null), window.NOWEN_SITE_EN || {}, {
-    '快速上手':'Getting started','笔记与知识管理':'Notes & knowledge management','笔记、编辑器与知识管理':'Notes, editing & knowledge management',
-    '效率与 AI':'Productivity & AI','协作、权限与发布':'Collaboration, access & publishing','多端、部署与离线':'Clients, deployment & offline',
-    '多端、部署与数据':'Clients, deployment & data','数据、安全与恢复':'Data, security & recovery','迁移、排障与开放能力':'Migration, troubleshooting & integrations',
-    '书库与内容管理':'Library & content management','阅读体验':'Reading experience','AI、多端与协议':'AI, clients & protocols','部署、运维与排障':'Deployment, operations & troubleshooting',
-    '阅读':'Reading','漫画与小说':'Comics & novels','影音':'Media','书签':'Bookmarks','NOWEN 书签':'NOWEN Bookmarks',
-    '知识库、每日记录、任务、AI、协作与自托管工作台。':'A self-hosted knowledge base, journal, task manager, AI and collaboration workspace.',
-    '知识库、每日记录、任务、AI、协作、多端与 NAS 自托管工作台。':'Knowledge base, daily notes, tasks, AI, collaboration, cross-device access and self-hosting on NAS.',
-    '高性能自托管漫画与小说管理阅读平台，支持 NAS、AI、OPDS 与多端阅读。':'A self-hosted comics and novels platform with NAS, AI, OPDS and multiple clients.',
-    '面向 NAS 与个人服务器的轻量漫画 / 小说管理阅读平台。':'A lightweight comics and novels library for NAS and personal servers.',
-    '私人家庭影音中心。教程结构已预留。':'Personal home media center. Guides are coming.',
-    '书签、导航与系统入口。教程结构已预留。':'Bookmarks, navigation and system shortcuts. Guides are coming.'
-  });
-  const guideIndex = new Map((window.NOWEN_GUIDES_EN || []).map(row => [row[0],row]));
+  try {saved=localStorage.getItem(KEY);} catch {}
+  const requested=normalize(url.searchParams.get('lang'));
+  const preferred=(navigator.languages || [navigator.language]).map(normalize).find(Boolean) || 'zh-CN';
+  const chosen=requested || normalize(saved) || preferred;
+  const locale=chosen==='zh-CN'||catalogs[chosen]?chosen:'zh-CN';
+  if(requested) {try {localStorage.setItem(KEY,locale);} catch {}}
+  document.documentElement.lang=locale;
+  const localized=locale!=='zh-CN';
+  const common=window.NOWEN_SITE_COMMON?.[locale];
+  const messages=Object.assign(Object.create(null),catalogs[locale]||{},common?.messages||{});
+  const formats=common?.formats||{};
+  const guideRows=guides[locale]||[];
+  const guideIndex=new Map(guideRows.map(row=>[row[0],row]));
+  const readerStart=guideRows.findIndex(row=>row[0]==='Nowen Reader 是什么？');
+  const noteGuideIndex=new Map(guideRows.slice(0,readerStart<0?guideRows.length:readerStart).map(row=>[row[0],row]));
+  const readerGuideIndex=new Map(guideRows.slice(readerStart<0?guideRows.length:readerStart).map(row=>[row[0],row]));
+  const format=(key,value)=>formats[key]?.replace('{value}',()=>value);
   const hasHan = /[\u3400-\u9fff]/u;
   function translate(original) {
-    if (!isEnglish || !original || !hasHan.test(original)) return original;
-    const text = original.trim();
-    if (Object.hasOwn(en,text)) return original.replace(text,en[text]);
-    const exactGuide = guideIndex.get(text);
-    if (exactGuide) return original.replace(text, exactGuide[1]);
-    let converted = text;
-    const patterns = [
-      [/^最新正式版 (v[\d.]+)$/,'Latest stable release $1'],
-      [/^适用版本：(v[\d.]+|待确认)$/,'Version: $1'],
-      [/^使用正式版 (v[\d.]+) 的 Compose 配置$/,'Compose configuration for $1'],
-      [/^GitHub ZIP 版本：(v[\d.]+)$/,'GitHub ZIP version: $1'],
-      [/^查看 (v[\d.]+) (?:正式 |历史 )?Release ↗$/,'View $1 release ↗'],
-      [/^(\d+) 篇教程已上线$/,'$1 published guides'],
-      [/^(\d+) 篇$/,'$1 guides'],
-      [/^阅读约 (\d+) (?:分钟|min)$/,'$1 min read'],
-      [/^(\d+) 分钟$/,'$1 min'],
-      [/^更新于 (\d{4}-\d{2}-\d{2})$/,'Updated $1'],
-      [/^(.*?) 使用教程 · Nowen 帮助中心$/,'$1 guides · NOWEN Help Center'],
-      [/^(.*?) 使用教程$/,'$1 guides'],
-      [/^(.*?) 帮助中心$/,'$1 Help Center'],
-      [/^(.*?)界面截图$/,'$1 screenshot'],
-      [/^也可关注公众号或加入 QQ 群 (\d+)$/,'Follow WeChat or join QQ group $1'],
-      [/^(.*?) · 当前正式版未提供安装包$/,'$1 · Not available in this release']
+    if (!localized || !original || !hasHan.test(original)) return original;
+    const text=original.trim();
+    if(Object.hasOwn(messages,text)) return original.replace(text,()=>messages[text]);
+    const exactGuide=guideIndex.get(text);
+    if(exactGuide) return original.replace(text,()=>exactGuide[1]);
+    const patterns=[
+      [/^最新正式版 (v[\d.]+)$/,'latest'],
+      [/^适用版本：(v[\d.]+|待确认)$/,'version',true],
+      [/^使用正式版 (v[\d.]+) 的 Compose 配置$/,'compose'],
+      [/^GitHub ZIP 版本：(v[\d.]+)$/,'zip'],
+      [/^查看 (v[\d.]+) (?:正式 |历史 )?Release ↗$/,'release'],
+      [/^(\d+) 篇教程已上线$/,'published'],
+      [/^(\d+) 篇$/,'count'],
+      [/^阅读约 (\d+) 分钟$/,'reading'],
+      [/^(\d+) 分钟$/,'minutes'],
+      [/^更新于 (\d{4}-\d{2}-\d{2})$/,'updated'],
+      [/^(.*?) 使用教程 · Nowen 帮助中心$/,'guidesTitle',true],
+      [/^(.*?) 使用教程$/,'guides',true],
+      [/^(.*?) 帮助中心$/,'help',true],
+      [/^(.*?)界面截图$/,'screenshot',true],
+      [/^也可关注公众号或加入 QQ 群 (\d+)$/,'group'],
+      [/^(.*?) · 当前正式版未提供安装包$/,'unavailable',true]
     ];
-    for (const [re,value] of patterns) if(re.test(converted)) { converted=converted.replace(re,value); break; }
-    if (converted !== text) {
-      if (converted.includes(' · Not available in this release')) converted=translate(converted.replace(' · Not available in this release',''))+' · Not available in this release';
-      return original.replace(text,converted);
+    for(const [re,key,nested] of patterns){
+      const match=re.exec(text);if(!match)continue;
+      const result=format(key,nested?translate(match[1]):match[1]);
+      if(result!==undefined) return original.replace(text,()=>result);
     }
-    // Small, explicit fragments inside mixed markup; never perform loose word substitution.
-    if (text === '· R2 下载') return original.replace(text,'· R2 download');
-    if (text === 'GitHub 原站备用 ↗') return original.replace(text,'GitHub fallback ↗');
+    if(text==='· R2 下载') return original.replace(text,()=>formats.r2||text);
+    if(text==='GitHub 原站备用 ↗') return original.replace(text,()=>formats.github||text);
     return original;
   }
   // Translate guide metadata before the renderer indexes or renders it.
   // Keep Chinese titles and summaries as search keywords, and leave source bodies intact.
-  if (isEnglish && window.NOWEN_HELP) {
+  if (localized && window.NOWEN_HELP) {
     for (const product of window.NOWEN_HELP.products) {
       product.name=translate(product.name);product.cn=translate(product.cn);product.desc=translate(product.desc);
       const collection=window.NOWEN_HELP[product.id];
@@ -73,11 +86,10 @@
       if(collection.meta) collection.meta.description=translate(collection.meta.description);
       for(const group of collection.groups || []) group.title=translate(group.title);
       for(const article of collection.articles) {
-        const row=guideIndex.get(article.title);
+        const row=(product.id==='note'?noteGuideIndex:product.id==='reader'?readerGuideIndex:guideIndex).get(article.title);
         if (!row) continue;
         article.keywords=[article.keywords,article.title,article.summary].filter(Boolean).join(' ');
         article.title=row[1];article.summary=row[2] || article.summary;
-        article.time=translate(article.time);
       }
     }
   }
@@ -85,9 +97,9 @@
     const slot=document.querySelector('.header-actions') || document.querySelector('.note-navigation');
     if(!slot || document.getElementById('siteLanguage')) return;
     const select=document.createElement('select');
-    select.id='siteLanguage';select.className='site-language';select.setAttribute('aria-label',isEnglish?'Language':'网站语言');
-    for(const [value,label] of [['zh-CN','简中'],['en','EN']]) {
-      const option=document.createElement('option');option.value=value;option.textContent=label;option.lang=value;option.title=value==='en'?'English':'简体中文';select.append(option);
+    select.id='siteLanguage';select.className='site-language';select.setAttribute('aria-label',formats.language||'网站语言');
+    for(const [value,label,fullName] of languages) {
+      const option=document.createElement('option');option.value=value;option.textContent=label;option.lang=value;option.title=fullName;option.setAttribute('aria-label',fullName);select.append(option);
     }
     select.value=locale;
     select.addEventListener('change',()=>{
@@ -99,12 +111,14 @@
     slot.insertBefore(select,slot.querySelector('#themeToggle') || null);
   }
   const excluded = '#articleBody,pre,code,input,textarea,select,script,style,svg,.site-language-fallback,.site-icp-meta a[href*="miit.gov.cn"]';
+  const lastLocalized = new WeakMap();
   const attributes=['aria-label','title','alt','placeholder','data-focus-label'];
   function localize(root) {
-    if (!isEnglish || !root) return;
+    if (!localized || !root) return;
     if(root.nodeType===Node.TEXT_NODE) {
       if(root.parentElement && !root.parentElement.closest(excluded)) {
-        const t=translate(root.nodeValue);if(t!==root.nodeValue)root.nodeValue=t;
+        const old=root.nodeValue;if(lastLocalized.get(root)===old)return;
+        const t=translate(old);lastLocalized.set(root,t);if(t!==old)root.nodeValue=t;
       }return;
     }
     if(root.nodeType!==Node.ELEMENT_NODE && root.nodeType!==Node.DOCUMENT_NODE) return;
@@ -124,17 +138,28 @@
     if(body && !body.previousElementSibling?.classList.contains('site-language-fallback')) {
       body.lang='zh-CN';
       const notice=document.createElement('p');notice.className='site-language-fallback';
-      notice.textContent='This guide is currently available in Chinese. The original text and commands are preserved.';
+      notice.textContent=formats.fallback;
       body.before(notice);
+      document.querySelectorAll('#docsToc a[data-section],.article-figure figcaption').forEach(el=>{el.lang='zh-CN';});
     }
     // English translation of the legal page already exists; preserve its existing canonical path.
     for(const link of document.querySelectorAll('a[href="privacy/"],a[href="../privacy/"]')) {
-      if(link.textContent.includes('Windows')) link.href=link.getAttribute('href')+'en/';
+      if(link.dataset.localizedPolicy) continue;
+      link.dataset.localizedPolicy='true';
+      const englishPolicy=!link.closest('.nowen-home-legal') && ['en','ja','ko'].includes(locale);
+      if(englishPolicy) {
+        link.setAttribute('href',link.getAttribute('href')+'en/');
+        link.hreflang='en';
+        if(locale!=='en') link.append(' (English)');
+      } else {
+        link.hreflang='zh-CN';
+        link.append({'zh-TW':'（簡體中文）',en:' (Simplified Chinese)',ja:'（簡体字中国語）',ko:' (중국어 간체)'}[locale]||'');
+      }
     }
   }
   function init() {
     addSwitch();
-    if(!isEnglish) return;
+    if(!localized) return;
     localize(document);
     annotate();
     for (const meta of document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]')) {
@@ -154,6 +179,6 @@
     // Community/lightbox dialogs are inserted directly under body.
     new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)if(n instanceof Element&&n.matches('dialog,.image-lightbox'))localize(n);}).observe(document.body,{childList:true});
   }
-  window.NOWEN_LANGUAGE={locale,translate};
+  window.NOWEN_LANGUAGE={locale,translate,backupQuery:formats.backupQuery||'备份'};
   document.addEventListener('DOMContentLoaded',init,{once:true});
 })();

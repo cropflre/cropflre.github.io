@@ -403,6 +403,7 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       await page.goto(base+'/#/note/download');
       await page.locator('#noteReleaseMeta strong').waitFor();
       assert.match(await page.locator('#noteReleaseMeta strong').innerText(),/Latest stable release v1\.6\.6/);
+      for(const tab of await page.locator('[data-note-platform]').all()){await tab.click();await noChineseUI();}
       await page.getByRole('tab',{name:'macOS'}).click();
       assert.equal(await page.locator('a[href$="-arm64.dmg"]').count(),1);
       await page.getByRole('tab',{name:'HarmonyOS'}).click();
@@ -410,13 +411,17 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       await noChineseUI();
       await page.getByRole('tab',{name:'Docker / NAS'}).click();
       assert.match(await page.locator('.note-code').innerText(),/NOWEN_IMAGE_TAG=v1\.6\.6/);
+      await page.goto(base+'/#/note');
+      await noChineseUI();
       await page.goto(base+'/#/note/features');
       assert.equal(await page.locator('h1').innerText(),'Sync, editing and mobile improvements');
+      await noChineseUI();
       await page.goto(base+'/#/note/changelog');
       assert.equal(await page.locator('h1').innerText(),'Releases & updates');
       await noChineseUI();
       await page.goto(base+'/#/note/tutorials');
       assert.match(await page.locator('h1').innerText(),/Nowen Note guides/);
+      await noChineseUI();
       await page.locator('#globalSearch').fill('backup');
       assert.ok(await page.locator('#searchResults a').count()>0);
       await page.goto(base+'/#/note/quick-start');
@@ -431,9 +436,63 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
       await page.goto(base+'/download/?lang=en');
       assert.equal(await page.locator('h1').innerText(),'Download the latest Nowen Note release');
+      await noChineseUI();
       await page.goto(base+'/note/');
       assert.equal(await page.locator('h1').innerText(),'Nowen Note');
+      await noChineseUI();
       assert.deepEqual(errors,[]);
     } finally { await browser.close(); }
+  });
+}
+
+for(const [engineName,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit Safari',webkit]]){
+  test(engineName+': five locales share routes, theme, downloads and fallback',async()=>{
+    const browser=await engine.launch({headless:true});
+    try{
+      for(const [browserLocale,locale,letter,releaseLabel] of [
+        ['zh-HK','zh-TW','繁中','最新正式版'],
+        ['ja-JP','ja','日本語','最新の正式版'],
+        ['ko-KR','ko','한국어','최신 정식 버전']
+      ]){
+        const page=await browser.newPage({locale:browserLocale,colorScheme:'light',viewport:{width:320,height:800},reducedMotion:'reduce'});
+        const errors=[];page.on('pageerror',e=>errors.push(e.message));
+        await page.route('https://api.github.com/repos/cropflre/nowen-note/releases/latest',fakeApi);
+        await page.route('https://download.nowen.cn/**',route=>route.fulfill({status:404,contentType:'application/json',body:'{}'}));
+        try{
+          await page.goto(base+'/#/');
+          const select=page.locator('#siteLanguage');await select.waitFor();
+          assert.equal(await select.inputValue(),locale);
+          assert.equal(await page.locator('html').getAttribute('lang'),locale);
+          assert.equal(await select.locator('option').count(),5);
+          assert.equal(await select.locator('option:checked').innerText(),letter);
+          const translated=await page.evaluate(()=>window.NOWEN_LANGUAGE.translate('查看部署教程'));
+          assert.notEqual(translated,'查看部署教程');
+          assert.equal(await page.locator('.hero-guide-link').innerText(),translated);
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,locale+' home overflow');
+          await page.locator('#themeToggle').click();
+          assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+          await page.goto(base+'/#/note/download');
+          await page.locator('#noteReleaseMeta strong').waitFor();
+          assert.ok((await page.locator('#noteReleaseMeta strong').innerText()).startsWith(releaseLabel));
+          await page.locator('[data-note-platform=mac]').click();
+          assert.equal(await page.locator('a[href$="-arm64.dmg"]').count(),1);
+          await page.locator('[data-note-platform=harmony]').click();
+          assert.equal(await page.locator('a[href="'+appGalleryUrl+'"]').count(),1);
+          await page.goto(base+'/#/note/quick-start');
+          await page.locator('.site-language-fallback').waitFor();
+          assert.equal(await page.locator('#articleBody').getAttribute('lang'),'zh-CN');
+          assert.notEqual(await page.locator('h1').innerText(),'5 分钟快速上手');
+          await select.selectOption('en');
+          await page.waitForURL('**/?lang=en#/note/quick-start');
+          assert.equal(await page.locator('html').getAttribute('lang'),'en');
+          await select.selectOption(locale);
+          await page.waitForURL('**/?lang='+locale+'#/note/quick-start');
+          await page.goto(base+'/note/');
+          assert.equal(await page.locator('html').getAttribute('lang'),locale);
+          assert.equal(await page.locator('#siteLanguage').inputValue(),locale);
+          assert.deepEqual(errors,[]);
+        }finally{await page.close();}
+      }
+    }finally{await browser.close();}
   });
 }

@@ -386,7 +386,7 @@
       const btn = e.target.closest('[data-search-suggest]');
       if (!btn || !input) return;
       e.stopPropagation();
-      input.value = window.NOWEN_LANGUAGE?.locale === 'en' && btn.dataset.searchSuggest === '备份' ? 'backup' : btn.dataset.searchSuggest || '';
+      input.value = btn.dataset.searchSuggest === '备份' ? (window.NOWEN_LANGUAGE?.backupQuery || '备份') : btn.dataset.searchSuggest || '';
       input.focus();
       showSearch(input.value);
     });
