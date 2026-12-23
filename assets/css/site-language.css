@@ -1,0 +1,7 @@
+/* Compact language selector using the active NOWEN theme tokens. */
+.site-language{font:inherit;font-weight:650;font-size:12px;min-height:36px;max-width:68px;padding:4px 5px;color:var(--color-text-primary,var(--text));background:var(--color-bg-secondary,var(--panel));border:1px solid var(--color-border,var(--line));border-radius:8px;cursor:pointer;flex:none}
+.site-language:focus-visible{outline:2px solid var(--color-primary,var(--brand));outline-offset:3px}
+.site-language-fallback{font-size:14px;line-height:1.6;margin:16px 0;padding:12px;border:1px solid var(--color-border,var(--line));border-radius:8px;color:var(--color-text-secondary,var(--muted));background:var(--color-bg-secondary,var(--panel))}
+@media (min-width:981px){.header-inner{grid-template-columns:minmax(110px,auto) minmax(140px,1fr) auto;gap:12px}.header-link{white-space:nowrap;padding-inline:7px}}
+@media(max-width:760px){.site-language{min-height:34px;max-width:54px;padding:3px}.header-actions{gap:4px}.header-download{white-space:nowrap}}
+@media(max-width:420px){.header-download{display:none}.header-inner{gap:5px;padding-inline:10px}.site-language{max-width:51px}}

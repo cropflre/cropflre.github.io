@@ -11,6 +11,8 @@ on:
       - 'note/index.html'
       - 'download/index.html'
       - 'index.html'
+      - 'assets/js/site-language*.js'
+      - 'assets/css/site-language.css'
       - 'tests/**'
       - '.github/workflows/note-download-ci.yml'
   workflow_dispatch:
@@ -29,6 +31,9 @@ jobs:
           node-version: '22'
       - name: JavaScript syntax
         run: |
+          node --check assets/js/site-language.js
+          node --check assets/js/site-language-en.js
+          node --check assets/js/site-language-guides-en.js
           node --check assets/js/note-release-v1.js
           node --check assets/js/note-site-v1.js
           node --check assets/js/help-app-v3.js
