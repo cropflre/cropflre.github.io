@@ -11,6 +11,8 @@ on:
       - 'note/index.html'
       - 'download/index.html'
       - 'index.html'
+      - 'assets/js/site-language*.js'
+      - 'assets/css/site-language.css'
       - 'tests/**'
       - '.github/workflows/note-download-ci.yml'
   workflow_dispatch:
@@ -29,6 +31,7 @@ jobs:
           node-version: '22'
       - name: JavaScript syntax
         run: |
+          for file in assets/js/site-language*.js; do node --check "$file"; done
           node --check assets/js/note-release-v1.js
           node --check assets/js/note-site-v1.js
           node --check assets/js/help-app-v3.js
@@ -45,7 +48,7 @@ jobs:
           node --check assets/js/guestbook-admin.js
           node --check assets/js/guestbook-config.js
       - name: Release and route contract tests
-        run: node --test tests/download-center.test.cjs tests/iepose-guide.test.cjs tests/privacy-policy.test.cjs tests/icp-footer.test.cjs tests/site-visits.test.cjs tests/site-stats-worker.test.mjs tests/guestbook-worker.test.mjs tests/guestbook-static.test.cjs tests/community-entry.test.cjs
+        run: node --test tests/site-language.test.cjs tests/download-center.test.cjs tests/iepose-guide.test.cjs tests/privacy-policy.test.cjs tests/icp-footer.test.cjs tests/site-visits.test.cjs tests/site-stats-worker.test.mjs tests/guestbook-worker.test.mjs tests/guestbook-static.test.cjs tests/community-entry.test.cjs
       - name: Install isolated browser test tooling
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1

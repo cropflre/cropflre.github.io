@@ -241,3 +241,7 @@ MIT © cropflre
 - 测试：运行 `node --test tests/iepose-guide.test.cjs`；浏览器回归覆盖常规教程路由、移动端与全局搜索
 
 **2026-11-09 · v1.5.5 已上线：**更新产品介绍、功能与更新日志、静态 SEO 页，以及根据 28 个真实 Release 附件筛选的 17 个安装 / 扩展 ZIP 回退清单。Windows、macOS、Linux、Android、fnOS、UGOS、浏览器扩展均按本版实际资产显示；macOS 未签名公证，Windows GitHub EXE 未签名。双向同步需要同一服务端与账号，并发冲突仍可能需要处理。Workspace、App Studio、扩展平台 V3 仍留在 v1.6.0。下载与回归细节见 docs/download-center-release-audit.md。
+
+### 官网语言（简体中文 / 繁體中文 / English / 日本語 / 한국어）
+
+顶部语言选择器支持与 Nowen Note 一致的五种语言。首次访问按浏览器语言选择（含 zh-Hant、zh-HK、ja-JP、ko-KR 等别名），手动选择保存到本地；可分享 `https://nowen.cn/?lang=en#/`，并保留现有 hash 路由。五种语言覆盖主站首页、产品展示、Note 介绍/功能/下载/版本、教程索引和搜索、社区入口，以及静态 /note/、/download/ 页面。教程正文仍保留中文原文与命令，并明确标记原文语言；英文隐私政策沿用 /privacy/en/。翻译集中在 `assets/js/site-language-*.js` 与各语言教程索引文件，不修改 Release 来源和下载地址。
