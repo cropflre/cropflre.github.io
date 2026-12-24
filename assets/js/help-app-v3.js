@@ -49,7 +49,7 @@
     if (info.status !== 'ready' || !collection(product)?.articles) return { type: 'coming', product };
     // Dedicated Note pages live beside tutorials; explicit slugs avoid historical article collisions.
     if (product === 'note' && !slug) return { type: 'note-site', page: 'note' };
-    if (product === 'note' && slug === 'tutorials') return { type: 'product', product };
+    if (['note', 'video'].includes(product) && slug === 'tutorials') return { type: 'product', product };
     if (product === 'note' && ['download', 'features', 'changelog'].includes(slug)) return { type: 'note-site', page: slug };
     return slug ? { type: 'article', product, slug } : { type: 'product', product };
   }
@@ -88,7 +88,7 @@
       id: 'video', name: '弄文影视', title: '在家搭建自己的影视库',
       description: '整理 NAS 上的电影和剧集，自动匹配海报与资料，支持硬件转码和跨设备续播。',
       image: 'products/video.webp', alt: '弄文影视深色桌面，展示媒体详情和播放入口',
-      links: [['GitHub 项目', 'https://github.com/cropflre/nowen-video'], ['下载版本', 'https://github.com/cropflre/nowen-video/releases']]
+      links: [['GitHub 项目', 'https://github.com/cropflre/nowen-video'], ['下载版本', 'https://github.com/cropflre/nowen-video/releases'], ['使用教程', '#/video']]
     },
     {
       id: 'note', name: '弄文笔记', title: '在自己的工作区里记录和整理',
@@ -260,7 +260,7 @@
   function renderProduct(productId) {
     const c = collection(productId); const info = productInfo(productId); const meta = c.meta || {};
     const groups = c.groups.map(g => `<section class="guide-group-card"><div class="guide-group-head"><span>${g.icon}</span><div><b>${escapeHtml(g.title)}</b><small>${c.articles.filter(a => a.group === g.id).length} 篇</small></div></div>${c.articles.filter(a => a.group === g.id).map(a => `<a href="${articleHref(productId, a.slug)}"><span>${escapeHtml(a.title)}</span><small>${escapeHtml(a.time)}</small></a>`).join('')}</section>`).join('');
-    renderDocsShell(productId, `<div class="product-overview"><nav class="breadcrumbs"><a href="#/">帮助中心</a><span>/</span><span>${escapeHtml(info.name)}</span></nav><div class="product-hero-card"><div class="product-hero-icon">${info.icon}</div><div><span class="eyebrow">${escapeHtml(info.cn)}</span><h1>${escapeHtml(info.name)} 使用教程</h1><p>${escapeHtml(meta.description || info.desc)}</p><div class="meta-row"><span class="pill ready">${c.articles.length} 篇教程已上线</span><span class="pill">随主分支同步更新</span>${meta.repoUrl ? `<a class="pill link" href="${meta.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}</div></div></div><div class="guide-grid">${groups}</div></div>`);
+    renderDocsShell(productId, `<div class="product-overview"><nav class="breadcrumbs"><a href="#/">帮助中心</a><span>/</span><span>${escapeHtml(info.name)}</span></nav><div class="product-hero-card"><div class="product-hero-icon">${info.icon}</div><div><span class="eyebrow">${escapeHtml(info.cn)}</span><h1>${escapeHtml(info.name)} 使用教程</h1><p>${escapeHtml(meta.description || info.desc)}</p><div class="meta-row"><span class="pill ready">${c.articles.length} 篇教程已上线</span><span class="pill">${escapeHtml(meta.versionLabel || '随主分支同步更新')}</span>${meta.repoUrl ? `<a class="pill link" href="${meta.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}</div></div></div><div class="guide-grid">${groups}</div></div>`);
     const quick = (c.popular || []).slice(0, 6).map(slug => articleMap(productId)[slug]).filter(Boolean);
     $('#docsToc').innerHTML = `<div class="toc-card"><b>快速入口</b>${quick.map(a => `<a href="${articleHref(productId, a.slug)}">${escapeHtml(a.title)}</a>`).join('')}</div>`;
     document.title = `${info.name} 使用教程 · Nowen 帮助中心`;
