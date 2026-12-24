@@ -34,10 +34,11 @@
   document.documentElement.lang=locale;
   const localized=locale!=='zh-CN';
   const common=window.NOWEN_SITE_COMMON?.[locale];
-  const messages=Object.assign(Object.create(null),catalogs[locale]||{},common?.messages||{});
+  const messages=Object.assign(Object.create(null),catalogs[locale]||{},common?.messages||{},window.NOWEN_VIDEO_MESSAGES?.[locale]||{});
   const formats=common?.formats||{};
   const guideRows=guides[locale]||[];
-  const guideIndex=new Map(guideRows.map(row=>[row[0],row]));
+  const videoGuideIndex=new Map((window.NOWEN_VIDEO_GUIDES?.[locale]||[]).map(row=>[row[0],row]));
+  const guideIndex=new Map([...guideRows.map(row=>[row[0],row]),...videoGuideIndex]);
   const readerStart=guideRows.findIndex(row=>row[0]==='Nowen Reader 是什么？');
   const noteGuideIndex=new Map(guideRows.slice(0,readerStart<0?guideRows.length:readerStart).map(row=>[row[0],row]));
   const readerGuideIndex=new Map(guideRows.slice(readerStart<0?guideRows.length:readerStart).map(row=>[row[0],row]));
@@ -86,7 +87,7 @@
       if(collection.meta) collection.meta.description=translate(collection.meta.description);
       for(const group of collection.groups || []) group.title=translate(group.title);
       for(const article of collection.articles) {
-        const row=(product.id==='note'?noteGuideIndex:product.id==='reader'?readerGuideIndex:guideIndex).get(article.title);
+        const row=(product.id==='note'?noteGuideIndex:product.id==='reader'?readerGuideIndex:product.id==='video'?videoGuideIndex:guideIndex).get(article.title);
         if (!row) continue;
         article.keywords=[article.keywords,article.title,article.summary].filter(Boolean).join(' ');
         article.title=row[1];article.summary=row[2] || article.summary;

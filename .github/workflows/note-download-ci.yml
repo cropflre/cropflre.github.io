@@ -8,6 +8,8 @@ on:
       - 'assets/data/nowen-note-stable.json'
       - 'assets/js/note-site-v1.js'
       - 'assets/js/help-note-v167.js'
+      - 'assets/js/help-video-v139.js'
+      - 'assets/help/video/v139/**'
       - 'assets/help/note/v167/**'
       - 'assets/js/help-reader-v131.js'
       - 'assets/help/reader/v131/**'
@@ -41,6 +43,7 @@ jobs:
           node --check assets/js/help-app-v3.js
           node --check assets/js/help-note-v167.js
           node --check assets/js/help-reader-v131.js
+          node --check assets/js/help-video-v139.js
           node --check assets/js/help-community-v5.js
           node --check assets/js/help-community-ui-v5.js
           node --check assets/js/help-iepose-v1.js
@@ -54,7 +57,7 @@ jobs:
           node --check assets/js/guestbook-admin.js
           node --check assets/js/guestbook-config.js
       - name: Release and route contract tests
-        run: node --test tests/site-language.test.cjs tests/note-v167-tutorials.test.cjs tests/reader-v131-tutorials.test.cjs tests/download-center.test.cjs tests/iepose-guide.test.cjs tests/privacy-policy.test.cjs tests/icp-footer.test.cjs tests/site-visits.test.cjs tests/site-stats-worker.test.mjs tests/guestbook-worker.test.mjs tests/guestbook-static.test.cjs tests/community-entry.test.cjs
+        run: node --test tests/site-language.test.cjs tests/note-v167-tutorials.test.cjs tests/reader-v131-tutorials.test.cjs tests/video-v139-tutorials.test.cjs tests/download-center.test.cjs tests/iepose-guide.test.cjs tests/privacy-policy.test.cjs tests/icp-footer.test.cjs tests/site-visits.test.cjs tests/site-stats-worker.test.mjs tests/guestbook-worker.test.mjs tests/guestbook-static.test.cjs tests/community-entry.test.cjs
       - name: Install isolated browser test tooling
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1

@@ -40,15 +40,15 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       const products = [
         ['弄文书签','https://github.com/cropflre/NOWEN','https://github.com/cropflre/NOWEN/releases'],
         ['弄文阅读','https://github.com/cropflre/nowen-reader','#/reader'],
-        ['弄文影视','https://github.com/cropflre/nowen-video','https://github.com/cropflre/nowen-video/releases'],
+        ['弄文影视','https://github.com/cropflre/nowen-video','https://github.com/cropflre/nowen-video/releases','#/video'],
         ['弄文笔记','#/note','#/note/download']
       ];
       assert.equal(await showcase.getByRole('tab',{selected:true}).innerText(),products[0][0]);
-      for (const [name, firstLink, secondLink] of products) {
+      for (const [name, ...links] of products) {
         await showcase.getByRole('tab',{name}).click();
         const panel = showcase.getByRole('tabpanel',{name});
         assert.equal(await showcase.getByRole('tabpanel').count(),1);
-        assert.deepEqual(await panel.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href'))),[firstLink,secondLink]);
+        assert.deepEqual(await panel.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href'))),links);
         const image = panel.getByRole('img');
         await image.scrollIntoViewIfNeeded();
         await page.waitForFunction(() => document.querySelector('.showcase-slide:not([hidden]) img').naturalWidth > 0);
@@ -593,6 +593,49 @@ for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',
             assert.ok((await card.innerText()).length>60,v+' missing summary');
           }
         }finally{await page.close();}
+      }
+    }finally{await browser.close();}
+  });
+}
+
+for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',webkit]]){
+  test(name+': video guide catalog, search, mobile images, localized metadata and release URL',async()=>{
+    const browser=await engine.launch({headless:true});
+    const page=await browser.newPage({locale:'zh-CN',viewport:{width:390,height:844},reducedMotion:'reduce'});
+    try{
+      await page.route('https://api.github.com/**',fakeApi);
+      await page.goto(base+'/?lang=zh-CN#/video');
+      await page.locator('h1').filter({hasText:'Nowen Video 使用教程'}).waitFor();
+      assert.equal(await page.locator('.guide-grid .guide-group-card a').count(),23);
+      assert.ok(await page.locator('.hero-shell').count()===0);
+      // Verify both the direct product route and search access from homepage.
+      await page.goto(base+'/?lang=zh-CN#/video/tutorials');
+      await page.locator('h1').filter({hasText:'Nowen Video 使用教程'}).waitFor();
+      await page.locator('.guide-grid a[href="#/video/libraries"]').click();
+      await page.locator('h1').filter({hasText:'创建媒体库'}).waitFor();
+      const pic=page.locator('.article-figure img').first();
+      await pic.scrollIntoViewIfNeeded();
+      await page.waitForFunction(()=>document.querySelector('.article-figure img')?.naturalWidth>0);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+      await pic.click();
+      await page.locator('#imageLightbox.open').waitFor();
+      await page.keyboard.press('Escape');
+      await page.locator('#imageLightbox.open').waitFor({state:'hidden'});
+      await page.goto(base+'/?lang=zh-CN#/');
+      await page.locator('#globalSearch').fill('Remux');
+      await page.locator('#searchResults a[href="#/video/playback"]').waitFor();
+      await page.locator('#searchResults a[href="#/video/playback"]').click();
+      await page.locator('h1').filter({hasText:'Remux'}).waitFor();
+      assert.ok(await page.locator('#articleBody a[href="https://github.com/cropflre/nowen-video/releases/tag/v1.3.9"]').count());
+      for(const lang of name==='Chromium'?['en','zh-TW','ja','ko']:['en']){
+        await page.goto(base+'/?lang='+lang+'#/video');
+        await page.locator('.guide-grid').waitFor();
+        assert.equal(await page.locator('.guide-grid .guide-group-card a').count(),23);
+        assert.notEqual(await page.locator('.guide-grid a[href="#/video/libraries"] span').innerText(),'创建媒体库与目录扫描');
+        await page.goto(base+'/?lang='+lang+'#/video/libraries');
+        await page.locator('#articleBody').waitFor();
+        assert.notEqual(await page.locator('h1').innerText(),'创建媒体库与目录扫描');
+        await page.locator('.site-language-fallback').waitFor();
       }
     }finally{await browser.close();}
   });
