@@ -341,8 +341,17 @@
       '<p>新增财务与资产中心，写作副驾支持多种文档格式，超长富文本可以分段浏览与编辑。</p>' +
       link(APP + '/releases/tag/v1.6.3', '查看 v1.6.3 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
       '<article><span class="note-feature-label">历史正式版</span><h2>v1.6.2 · Office 文档与 NAS</h2>' +
-      '<p>新增 Word 和 PPT 编辑器，Excel 工作簿支持导入导出，飞牛使用 AMD64／ARM64 通用 FPK。</p>' +
+      '<p>新增 Word 和 PPT 编辑器，支持 DOCX、PPTX、XLSX 导入导出与拖入目录树；Excel 支持 Sync V2 和只读分享。PPT 可从 Markdown 大纲生成幻灯片。</p>' +
+      '<p>改进 NAS 弱网同步、备份恢复、附件队列和 Obsidian 导入；文件支持跨页多选、批量移动、标签和回收站。新增团队邀请、所有权转让、用户组、任务负责人及账号时区设置；飞牛使用 AMD64／ARM64 通用 FPK。</p>' +
       link(APP + '/releases/tag/v1.6.2', '查看 v1.6.2 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
+      '<article><span class="note-feature-label">历史正式版 · 2026-11-23</span><h2>v1.6.1 · 热更新、编辑器与分享</h2>' +
+      '<p>Windows、macOS、Linux 和 Android 首次支持应用内热更新；需先安装 v1.6.1，后续多数更新可在应用内完成。Microsoft Store、iOS 与 Docker 使用各自的更新渠道。</p>' +
+      '<p>编辑器新增 Tab 四空格、快捷键对齐和可拖动文本框；分享页支持高亮块、文本框、分栏与折叠块。桌面恢复 PDF 文字提取，并改善反向代理登录、旧版 Android WebView 登录布局和桌面安装包。Windows 提供完整版安装程序与便携包。</p>' +
+      link(APP + '/releases/tag/v1.6.1', '查看 v1.6.1 正式 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
+      '<article><span class="note-feature-label">历史正式版 · 2026-11-21</span><h2>v1.6.0 · 扩展中心、导入与 AI 协作</h2>' +
+      '<p>扩展中心新增「发现」「我的」「工作台」和插件包上传，使用偏好可搜索。支持识别并导入 Obsidian、Logseq 与 AI 对话；说说支持 PDF、Office 和压缩包附件，浏览器剪藏可保存支持的 AI 对话。</p>' +
+      '<p>团队 MCP 笔记本按当前成员权限授权；个人任务可通过 MCP 修改，删除须预览确认。AI 写作助手保留初始选区，原文变化后仍可复制生成结果。</p>' +
+      link(APP + '/releases/tag/v1.6.0', '查看 v1.6.0 正式 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
       '<article><span class="note-feature-label">历史正式版 · 2026-11-09</span><h2>v1.5.5 · 多端同步与桌面稳定性</h2>' +
       '<p><strong>多端同步：</strong>改善 Web、PC、Android 在线双向同步通知和打开中笔记自动更新（#910）；并发编辑保留两端正文。<strong>目录与登录：</strong>加强知识树冲突修复预检及首次引导状态。<strong>桌面与界面：</strong>首次下载进度、登录和后端故障恢复，统一动效与窗口响应布局。<strong>编辑与兼容：</strong>修复 Word 图片粘贴、Markdown 换行、移动端分享弹窗及历史数据库兼容。</p>' +
       '<p class="note-fine">多端同步依赖在线连接同一服务端，并非所有场景无延迟或无冲突。macOS GitHub 包未签名或公证，Windows 直接下载 EXE 未签名；升级前请备份数据库、附件和配置。</p>' +
@@ -352,10 +361,20 @@
       link(APP + '/releases/tag/v1.5.4', '查看 v1.5.4 历史 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
       '<article><span class="note-feature-label">历史正式版 · 2026-10-23</span><h2>v1.5.3</h2>' +
       '<p>收藏搜索、图片转存、解除加密及节假日日历等能力。</p>' +
-      link(APP + '/releases/tag/v1.5.3', '查看 v1.5.3 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article></section>' +
+      link(APP + '/releases/tag/v1.5.3', '查看 v1.5.3 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
+      '<article><span class="note-feature-label">历史正式版 · 2026-10-16</span><h2>v1.5.2 · 文件中心、MCP 与任务</h2>' +
+      '<p>文件中心新增智能文件夹、回收站和批量整理。MCP 扩展授权知识树、个人任务及文件操作。待办支持今日完成清单、归档、导出，并完善单篇笔记同步确认。</p>' +
+      link(APP + '/releases/tag/v1.5.2', '查看 v1.5.2 正式 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
+      '<article><span class="note-feature-label">历史正式版 · 2026-10-08</span><h2>v1.5.1 · 任务提醒与移动端体验</h2>' +
+      '<p>新增任务到期排序、提醒与摘要推送。AI 可查询、创建和完成授权任务，并改善 Android 同步、编辑器与笔记加密。</p>' +
+      link(APP + '/releases/tag/v1.5.1', '查看 v1.5.1 正式 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
+      '<article><span class="note-feature-label">历史正式版 · 2026-10-06</span><h2>v1.5.0 · 本地优先与知识树</h2>' +
+      '<p>完善 Sync V2 和离线编辑，扩展插件平台。思维导图融入统一知识树，新增轻量表格、XLSX 预览与选中文字加密。</p>' +
+      link(APP + '/releases/tag/v1.5.0', '查看 v1.5.0 正式 Release ↗', 'note-secondary', ' target="_blank" rel="noopener noreferrer"') + '</article>' +
+      '</section>' +
       '<section class="note-section note-release-warning"><h2>升级前请备份</h2><p>数据库、附件及部署配置需独立备份并验证恢复；客户端或 Docker 镜像回退不会恢复持久化数据库。</p>' +
       link('#/note/backup-restore-drill', '备份与恢复教程 →', 'note-secondary') + '</section>' +
-      '<section class="note-section">' + link(APP + '/blob/main/CHANGELOG.md', '完整历史更新日志 ↗', 'note-quiet', ' target="_blank" rel="noopener noreferrer"') +
+      '<section class="note-section">' + link(APP + '/releases', 'GitHub 发布存档 ↗', 'note-quiet', ' target="_blank" rel="noopener noreferrer"') + '　' + link(APP + '/blob/main/CHANGELOG.md', '完整历史更新日志 ↗', 'note-quiet', ' target="_blank" rel="noopener noreferrer"') +
       '　' + link('#/note/download', '下载最新公开正式版 →', 'note-cta') + '</section>');
     document.title = 'Nowen Note v1.6.6 更新日志 · 版本与更新';
     R.load(function (releaseState) {

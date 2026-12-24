@@ -569,3 +569,31 @@ for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',
     }finally{await browser.close();}
   });
 }
+
+for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',webkit]]){
+  test(name+': historical releases are ordered, localized and available offline from GitHub API',async()=>{
+    const browser=await engine.launch({headless:true});
+    const versions=['v1.6.6','v1.6.5','v1.6.4','v1.6.3','v1.6.2','v1.6.1','v1.6.0','v1.5.5','v1.5.4','v1.5.3','v1.5.2','v1.5.1','v1.5.0'];
+    try{
+      for(const locale of name==='Chromium'?['zh-CN','zh-TW','en','ja','ko']:['zh-CN','en']){
+        const page=await browser.newPage({locale,viewport:{width:390,height:844}});
+        try{
+          await page.route('https://api.github.com/**',fakeApi);
+          await page.goto(base+'/?lang='+locale+'#/note/changelog');
+          const cards=page.locator('.note-version-list article');
+          await cards.nth(12).waitFor();
+          const hrefs=await cards.locator('a[href*="/releases/tag/"]').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href').split('/').pop()));
+          assert.deepEqual(hrefs,versions);
+          assert.equal(await cards.count(),versions.length);
+          assert.equal(await page.locator('a[href="https://github.com/cropflre/nowen-note/releases"]').count()>0,true);
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+          if(locale==='en')assert.doesNotMatch(await cards.allTextContents().then(a=>a.join(' ')),/[\u3400-\u9fff]/);
+          for(const v of ['v1.6.1','v1.6.0','v1.5.2','v1.5.1','v1.5.0']){
+            const card=cards.filter({has:page.locator('a[href$="/releases/tag/'+v+'"]')});
+            assert.ok((await card.innerText()).length>60,v+' missing summary');
+          }
+        }finally{await page.close();}
+      }
+    }finally{await browser.close();}
+  });
+}
