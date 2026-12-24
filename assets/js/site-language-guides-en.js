@@ -72,5 +72,15 @@ window.NOWEN_GUIDES_EN = [
 ["Web / PWA 与 Flutter 客户端","Web, PWA and Flutter clients","Understand the web PWA and native Flutter clients."],
 ["NAS 部署：群晖 / 威联通 / 绿联 / 铁威马","NAS deployment: Synology, QNAP, UGREEN and TerraMaster","Map data, cache and library folders with the NAS Compose setup."],
 ["数据备份与版本更新","Data backup and version upgrades","Know which data to back up and how to update safely with Compose."],
-["常见问题排查","Troubleshooting","Find common fixes for access, permissions, client and content issues."]
+["常见问题排查","Troubleshooting","Find common fixes for access, permissions, client and content issues."],
+["小说目录作品：多卷 TXT 合并与跨卷阅读", "Novel directory works: grouped volumes and cross-volume reading", "Group multiple local novel volumes in v1.3.1 and switch between them while reading."],
+["目录深度、分卷、合集与多格式版本", "Directory depth, volumes, collections and editions", "Separate directory works, collections and editions; preview layout before changes."],
+["扫描入库、上传与自动整理的安全操作", "Safe scanning, uploads and automatic organization", "Choose the correct library, preview rules and protect original files."],
+["万本书库：筛选、分页与性能排查", "Large libraries: filtering, pagination and troubleshooting", "Separate work and file counts, test first load, return, scans and cold cache."],
+["小说听书：神经语音、离线与 AI 多角色", "Audiobooks: neural voices, offline and AI casting", "Understand server neural TTS, system speech and Android offline voices."],
+["Android v1.3.1：APK 下载与服务器连接", "Android v1.3.1: download the APK and connect", "Choose the official architecture, check the server and distinguish mobile web from native Android."],
+["飞牛 fnOS：Docker 应用安装、共享目录与升级", "fnOS: Docker app, shared folders and upgrades", "Use an official Docker package or Compose, grant folders and back up before upgrading."],
+["局域网、反向代理与 HTTPS（IPv4 默认）", "LAN, reverse proxy and HTTPS (IPv4 by default)", "Check host port 6680, IPv4 defaults and safe subpath deployment."],
+["系统诊断、数据巡检与安全修复预览", "System diagnostics, data quality and repair previews", "Inspect read-only diagnostics, preview fixes and back up before applying."],
+["Cloudflare 轻量版：私人云端书库部署", "Cloudflare Lite: deploy a private cloud library", "Understand Workers uploads, administrator secrets, storage limits and Docker differences."]
 ];
