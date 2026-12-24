@@ -594,13 +594,15 @@ body[data-view="home"] #appMain:before {display:none}
   border-radius:10px;
 }
 .community-forum-link,
-.community-v5-copy a.community-forum-link {
+.community-v5-copy a.community-forum-link,
+.community-v5-article-actions a.community-forum-link {
   background:var(--color-primary);
   color:#fff;
   border-radius:8px;
 }
 [data-theme="dark"] .community-forum-link,
-[data-theme="dark"] .community-v5-copy a.community-forum-link {color:#111318}
+[data-theme="dark"] .community-v5-copy a.community-forum-link,
+[data-theme="dark"] .community-v5-article-actions a.community-forum-link {color:#111318}
 .community-v5-kicker {
   color:var(--color-text-muted);
   letter-spacing:.04em;

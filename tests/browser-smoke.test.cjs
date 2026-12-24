@@ -532,3 +532,40 @@ for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',
     }finally{await browser.close();}
   });
 }
+
+for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',webkit]]){
+  test(name+': article community CTA has readable text in both themes',async()=>{
+    const browser=await engine.launch({headless:true});
+    try{
+      for(const [theme,width] of [['light',1280],['dark',1280],['light',390],['dark',390]]){
+        const page=await browser.newPage({locale:'zh-CN',viewport:{width,height:850}});
+        try{
+          await page.goto(base+'/?lang=zh-CN#/note/knowledge-tree');
+          await page.evaluate(value=>localStorage.setItem('nowen-help-theme',value),theme);
+          await page.reload();
+          assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+          const link=page.locator('.community-v5-article-actions a.community-forum-link');
+          await link.waitFor();
+          assert.match(await link.innerText(),/进入弄文社区/);
+          assert.equal(await link.getAttribute('href'),'https://community.nowen.cn');
+          const testContrast=async()=>{
+            const ratio=await link.evaluate(el=>{
+              const s=getComputedStyle(el);
+              function luminance(rgb){
+                const c=rgb.match(/[\d.]+/g).slice(0,3).map(n=>Number(n)/255)
+                  .map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+                return c[0]*.2126+c[1]*.7152+c[2]*.0722;
+              }
+              const a=luminance(s.color),b=luminance(s.backgroundColor);
+              return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+            });
+            assert.ok(ratio>=4.5,theme+' '+width+' contrast '+ratio);
+          };
+          await testContrast();
+          await link.hover();
+          await testContrast();
+        }finally{await page.close();}
+      }
+    }finally{await browser.close();}
+  });
+}
