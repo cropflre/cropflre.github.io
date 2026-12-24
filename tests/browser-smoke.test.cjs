@@ -504,3 +504,31 @@ for(const [engineName,engine] of [['Chromium',chromium],['Firefox',firefox],['We
     }finally{await browser.close();}
   });
 }
+
+for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',webkit]]){
+  test(name+': candidate Note illustrated tutorials and mobile layout',async()=>{
+    const browser=await engine.launch({headless:true});
+    const page=await browser.newPage({locale:'zh-CN',viewport:{width:390,height:844}});
+    try{
+      await page.route('https://api.github.com/**',fakeApi);
+      await page.goto(base+'/?lang=zh-CN#/note/task-schedule-plans');
+      await page.locator('h1').filter({hasText:'时间规划'}).waitFor();
+      const pic=page.locator('#articleBody img').first();
+      await pic.scrollIntoViewIfNeeded();
+      await page.waitForFunction(()=>document.querySelector('#articleBody img')?.naturalWidth>0);
+      assert.ok(await page.locator('#articleBody').innerText().then(t=>t.includes('1.6.7 开发预览')));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+      await pic.click();
+      await page.locator('#imageLightbox.open').waitFor();
+      await page.keyboard.press('Escape');
+      await page.locator('#imageLightbox.open').waitFor({state:'hidden'});
+      await page.locator('#globalSearch').fill('NOTEBOOK_PARENT_NOT_FOUND');
+      await page.locator('#searchResults a[href="#/note/workspace-sync-recovery"]').waitFor();
+      await page.goto(base+'/?lang=en#/note/workspace-sync-recovery');
+      await page.locator('h1').filter({hasText:/workspace/i}).waitFor();
+      await page.goto(base+'/?lang=zh-CN#/note/mcp-quick-connect');
+      await page.locator('h1').filter({hasText:'MCP 快速连接'}).waitFor();
+      assert.equal(await page.locator('#articleBody img').count(),5);
+    }finally{await browser.close();}
+  });
+}
