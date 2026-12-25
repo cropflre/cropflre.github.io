@@ -187,11 +187,41 @@
     </section>`;
   }
 
-  function renderHome() {
-    $('#appMain').innerHTML = `
-      <section class="hero-shell">
-        <div class="hero-copy">
-          <h1>Nowen Note 弄文笔记</h1>
+  // All three real screenshots share a stable grid; only the active panel is accessible.
+  const heroProducts = [
+    {id:'note',name:'弄文笔记'},
+    {id:'reader',name:'弄文阅读',title:'Nowen Reader 弄文阅读',
+      headline:'把漫画和小说装进自己的书库，想读的时候随手打开。',
+      detail:'支持 Android 与网页阅读，Docker / NAS 自托管；按目录或标签找书，在同一服务上查看阅读进度。',guide:'nas',
+      screenshot:'assets/help/reader/v131/02-home.png',width:1440,height:900,
+      alt:'Nowen Reader v1.3.1 Web 首页真实界面，展示最近添加与书库概览',
+      caption:'Nowen Reader v1.3.1 Web 实图 · 隔离演示书库',
+      intro:'查看弄文阅读产品介绍 →',
+      notes:[
+        ['reader-books','最近添加','自动扫描本地漫画和小说后，新加入的作品集中展示。','已标出最近添加的作品'],
+        ['reader-library','书库概览','从导航进入书库，右侧可查看藏书数量和服务状态。','已标出右侧书库概览']
+      ]},
+    {id:'video',name:'弄文影视',title:'Nowen Video 弄文影视',
+      headline:'在家搭建自己的影视库，找片、播放，想看就看。',
+      detail:'支持浏览器、Android 和正式桌面客户端，Docker / NAS 自托管；整理自有媒体，跨设备续播。',guide:'nas',
+      screenshot:'assets/help/video/v139/29-home.png',width:1360,height:880,
+      alt:'Nowen Video v1.3.9 Web 首页真实界面，展示继续观看和影视推荐',
+      caption:'Nowen Video v1.3.9 Web 实图 · 隔离演示影片',
+      intro:'查看弄文影视产品介绍 →',
+      notes:[
+        ['video-resume','继续观看','把未看完的自有影片放在首页，连接同一服务时可继续播放。','已标出继续观看列表'],
+        ['video-discover','今天可以看','浏览个人片库的推荐内容；也可以通过找片和筛选定位影片。','已标出首页推荐与播放入口']
+      ]}
+  ];
+
+  function homeHero() {
+    const heroTitle=raw=>{
+      const translated=window.NOWEN_LANGUAGE?.translate(raw)||raw;
+      const pair=/^(Nowen [A-Za-z]+) (.+)$/.exec(translated);
+      return pair?'<span>'+escapeHtml(pair[1])+'</span> <span>'+escapeHtml(pair[2])+'</span>':escapeHtml(translated);
+    };
+    const note = `<div class="hero-copy">
+          <h1>${heroTitle('Nowen Note 弄文笔记')}</h1>
           <p>写篇笔记，存点资料。家里有 NAS，也能装一份。</p>
           <div class="hero-links">
             <a class="hero-download-link" href="#/note/download">下载 Nowen Note</a>
@@ -224,8 +254,115 @@
             </div>
             <span class="shot-live-status sr-only" aria-live="polite"></span>
           </div>
-        </figure>
-      </section>
+        </figure>`;
+    const panel = (p,index) => {
+      const hidden=index?' hidden inert aria-hidden="true"':'';
+      let content=note;
+      if(index){
+        const e=escapeHtml;
+        content=`<div class="hero-copy"><h1>${heroTitle(p.title)}</h1><p>${e(p.headline)}</p>
+          <div class="hero-links"><a class="hero-download-link" href="#/${p.id}/download">下载 Nowen ${p.id==='reader'?'Reader':'Video'}</a><a class="hero-guide-link" href="#/${p.id}/${p.guide}">查看部署教程</a></div>
+          <p class="hero-subnote">${e(p.detail)}</p></div>
+          <figure class="studio-preview">
+            <div class="studio-preview-window"><div class="studio-shot-stage">
+              <img class="studio-preview-image" src="${p.screenshot}" alt="${e(p.alt)}" width="${p.width}" height="${p.height}" decoding="async" loading="lazy" />
+              ${p.notes.map(([id,,,label])=>`<div class="shot-focus-box is-${id}" data-focus-target="${id}" data-focus-label="${e(label)}" aria-hidden="true"></div>`).join('')}
+            </div><figcaption><span>${e(p.caption)}</span><a href="#/${p.id}">${e(p.intro)}</a></figcaption></div>
+            <div class="shot-notes" aria-label="界面旁注">${p.notes.map(([id,title,description])=>`<div class="shot-note-item"><strong>${e(title)}</strong><p>${e(description)}</p><button type="button" class="shot-focus-btn" data-shot-focus="${id}" aria-pressed="false">看示例</button></div>`).join('')}<span class="shot-live-status sr-only" aria-live="polite"></span></div>
+          </figure>`;
+      }
+      return `<div class="home-hero-panel" id="hero-product-${p.id}" role="tabpanel" aria-labelledby="hero-tab-${p.id}"${hidden}>${content}</div>`;
+    };
+    return `<section class="hero-shell home-hero-carousel" aria-label="首页产品轮播" aria-roledescription="carousel">
+      <div class="home-hero-toolbar">
+        <div class="home-hero-tabs" role="tablist" aria-label="首页产品切换">${heroProducts.map((p,i)=>`<button type="button" role="tab" id="hero-tab-${p.id}" aria-controls="hero-product-${p.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${p.name}</button>`).join('')}</div>
+        <div class="home-hero-controls">
+          <button type="button" data-hero-step="-1" aria-label="上一款首页产品"><span aria-hidden="true">←</span></button>
+          <span class="home-hero-counter" aria-hidden="true">1 / 3</span>
+          <button type="button" data-hero-step="1" aria-label="下一款首页产品"><span aria-hidden="true">→</span></button>
+          <button type="button" class="home-hero-play" aria-label="暂停自动轮播" title="暂停自动轮播"><span aria-hidden="true">Ⅱ</span></button>
+        </div>
+      </div>
+      <div class="home-hero-stage">${heroProducts.map(panel).join('')}</div>
+      <span class="sr-only home-hero-status" aria-live="polite"></span>
+    </section>`;
+  }
+
+  let disposeHomeHero = () => {};
+  function initHomeHero() {
+    const root=$('.home-hero-carousel');
+    if(!root) return;
+    const tabs=$$('[role="tab"]',root), panels=$$('.home-hero-panel',root);
+    const control=$('.home-hero-play',root), icon=$('span',control);
+    const counter=$('.home-hero-counter',root), status=$('.home-hero-status',root);
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const translate=text=>window.NOWEN_LANGUAGE?.translate(text)||text;
+    const delay=7000;
+    let current=0,timer=0,manuallyPaused=motion.matches,hovered=false,focused=false,visible=true,observer;
+    let destroyed=false;
+    function stop(){ clearTimeout(timer); timer=0; }
+    function updateControl(){
+      const label=translate(manuallyPaused?'开始自动轮播':'暂停自动轮播');
+      control.setAttribute('aria-label',label);control.title=label;
+      icon.textContent=manuallyPaused?'▶':'Ⅱ';
+    }
+    function schedule(){
+      stop();
+      if(destroyed||manuallyPaused||hovered||focused||!visible||document.hidden) return;
+      timer=setTimeout(()=>{ select(current+1,false); schedule(); },delay);
+    }
+    function select(index,manual){
+      current=(index+tabs.length)%tabs.length;
+      tabs.forEach((tab,i)=>{
+        const active=i===current;
+        tab.setAttribute('aria-selected',String(active)); tab.tabIndex=active?0:-1;
+        panels[i].hidden=!active;
+        panels[i].inert=!active;
+        if(active) panels[i].removeAttribute('aria-hidden');
+        else panels[i].setAttribute('aria-hidden','true');
+      });
+      counter.textContent=(current+1)+' / '+tabs.length;
+      if(manual){
+        manuallyPaused=true; updateControl();
+        status.textContent=tabs[current].textContent.trim();
+      }
+      schedule();
+    }
+    const onFocus=()=>{focused=true;schedule();};
+    const onBlur=e=>{focused=root.contains(e.relatedTarget);schedule();};
+    const onEnter=()=>{hovered=true;schedule();};
+    const onLeave=()=>{hovered=false;schedule();};
+    const onVisibility=()=>schedule();
+    const onMotion=e=>{if(e.matches){manuallyPaused=true;updateControl();}schedule();};
+    root.addEventListener('pointerenter',onEnter);root.addEventListener('pointerleave',onLeave);
+    root.addEventListener('focusin',onFocus);root.addEventListener('focusout',onBlur);
+    root.addEventListener('click',e=>{
+      if(e.target.closest('[data-shot-focus]')) {manuallyPaused=true;updateControl();schedule();}
+    });
+    tabs.forEach((tab,index)=>{
+      tab.addEventListener('click',()=>select(index,true));
+      tab.addEventListener('keydown',e=>{
+        const order={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:tabs.length-1};
+        if(!Object.hasOwn(order,e.key))return;
+        e.preventDefault();select(order[e.key],true);tabs[current].focus();
+      });
+    });
+    $$('[data-hero-step]',root).forEach(btn=>btn.addEventListener('click',()=>select(current+Number(btn.dataset.heroStep),true)));
+    control.addEventListener('click',()=>{manuallyPaused=!manuallyPaused;updateControl();schedule();});
+    document.addEventListener('visibilitychange',onVisibility);
+    motion.addEventListener('change',onMotion);
+    if('IntersectionObserver' in window){
+      observer=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??false;schedule();},{threshold:0.01});
+      observer.observe(root);
+    }
+    updateControl(); schedule();
+    disposeHomeHero=()=>{destroyed=true;stop();observer?.disconnect();document.removeEventListener('visibilitychange',onVisibility);motion.removeEventListener('change',onMotion);};
+  }
+
+  function renderHome() {
+    disposeHomeHero();
+    $('#appMain').innerHTML = `
+      ${homeHero()}
       ${productShowcase()}
       ${recentSection()}
       <section class="home-section soft-section">
@@ -241,6 +378,7 @@
       </div>`;
     document.body.dataset.view = 'home';
     document.title = 'NOWEN · Nowen Note 弄文笔记与开源工具';
+    initHomeHero();
     initProductShowcase();
     $('#clearRecent')?.addEventListener('click', () => { localStorage.removeItem(RECENT_KEY); renderHome(); });
   }
@@ -405,6 +543,7 @@
 
   function renderRoute() {
     const route = parseRoute();
+    disposeHomeHero();
     if (route.type === 'home') renderHome();
     else if (route.type === 'product') renderProduct(route.product);
     else if (route.type === 'note-site') window.NowenNoteSite.render(route.page);

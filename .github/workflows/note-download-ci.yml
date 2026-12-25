@@ -20,6 +20,7 @@ on:
       - 'assets/js/product-pages-v1.js'
       - 'assets/js/help-app-v3.js'
       - 'assets/css/product-pages-v1.css'
+      - 'assets/css/nowen-ui-v2.css'
       - 'scripts/build-product-pages.cjs'
       - 'sitemap.xml'
       - 'download/index.html'
@@ -72,7 +73,7 @@ jobs:
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium firefox webkit
       - name: Browser smoke tests (Chromium / Firefox / WebKit)
-        run: node --test --test-concurrency=1 tests/browser-smoke.test.cjs tests/reader-v131-browser.test.cjs tests/product-pages-browser.test.cjs tests/guestbook-browser.test.cjs
+        run: node --test --test-concurrency=1 tests/browser-smoke.test.cjs tests/reader-v131-browser.test.cjs tests/product-pages-browser.test.cjs tests/home-hero-carousel-browser.test.cjs tests/guestbook-browser.test.cjs
       - name: Upload visual review screenshots
         if: always()
         uses: actions/upload-artifact@v4
