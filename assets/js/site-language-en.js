@@ -1,5 +1,17 @@
 /* English catalogue. Keys are the original Chinese UI messages, never user content. */
 window.NOWEN_SITE_EN = Object.freeze({
+  "NOWEN Bookmarks 弄文书签": "NOWEN Bookmarks",
+  "一页收好常用链接，打开浏览器就能找到自己的常用入口。": "Keep your favorite links on one page, ready as soon as you open the browser.",
+  "支持 Docker 自托管、分类标签、搜索与深浅主题，也能查看自托管服务的系统状态。": "Self-host with Docker, organize links with categories and tags, search, switch light and dark themes, and view server status.",
+  "下载 NOWEN Bookmarks": "Download NOWEN Bookmarks",
+  "NOWEN Bookmarks 官方界面截图 · 分类导航与系统状态": "NOWEN Bookmarks official interface screenshot · Categorized navigation and system status",
+  "查看弄文书签 GitHub 项目 →": "Explore NOWEN Bookmarks on GitHub →",
+  "分类与标签": "Categories and tags",
+  "把常用网站、开发工具和 NAS 入口按分类、标签收好，打开就能找。": "Organize favorite websites, developer tools and NAS links by category and tag, ready to find.",
+  "已标出分类书签卡片": "Categorized bookmark cards highlighted",
+  "实时系统状态": "Live system status",
+  "在页面底部查看系统状态及 CPU、内存、温度和网络指标，具体数据取决于部署环境。": "Check system status, CPU, memory, temperature and network metrics at the bottom. Available metrics depend on the deployment environment.",
+  "已标出底部系统状态栏": "Bottom system status bar highlighted",
   "首页产品轮播": "Homepage product carousel",
   "首页产品切换": "Switch homepage product",
   "上一款首页产品": "Previous homepage product",

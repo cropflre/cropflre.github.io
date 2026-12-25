@@ -974,3 +974,11 @@ body[data-view="home"] #appMain:before {display:none}
   .home-hero-panel:not([hidden]) {animation:homeHeroReveal .22s ease-out both}
   @keyframes homeHeroReveal {from{opacity:.65}to{opacity:1}}
 }
+
+/* The single hero now includes the bookmarks product; no duplicate showcase below. */
+.home-hero-panel .shot-focus-box.is-bookmarks-cards {left:19%;top:36.4%;width:61.5%;height:40%}
+.home-hero-panel .shot-focus-box.is-bookmarks-status {left:28%;top:94.2%;width:44.5%;height:4%}
+.home-hero-caption-links {display:inline-flex;flex-wrap:wrap;gap:7px 12px;align-items:center}
+.home-hero-caption-links a {color:var(--color-primary);font-weight:600}
+.home-hero-caption-links a:hover {text-decoration:underline}
+@media(max-width:600px){.home-hero-tabs button {padding:7px 7px;font-size:12px;flex:1 1 auto}.home-hero-tabs{width:100%}.home-hero-toolbar{align-items:flex-start}}
