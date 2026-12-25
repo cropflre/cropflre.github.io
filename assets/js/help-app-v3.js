@@ -72,95 +72,6 @@
     }).filter(Boolean).slice(0, limit);
   }
 
-  const SHOWCASE_PRODUCTS = [
-    {
-      id: 'bookmarks', name: '弄文书签', title: '一页收好常用链接',
-      description: '把常去的网站和 NAS 服务整理成个人导航页，支持书签管理、明暗主题和实时系统监控。',
-      image: 'products/bookmarks.webp', alt: '弄文书签深色桌面，展示分类书签卡片和系统状态',
-      links: [['GitHub 项目', 'https://github.com/cropflre/NOWEN'], ['下载版本', 'https://github.com/cropflre/NOWEN/releases']]
-    },
-    {
-      id: 'reader', name: '弄文阅读', title: '把漫画和小说装进自己的书库',
-      description: '自动扫描藏书，按目录或标签找书。支持 Docker、飞牛 fnOS 和 OPDS，也能在手机上接着读。',
-      image: 'products/reader.webp', alt: '弄文阅读首页，展示继续阅读、最近添加和书库概览',
-      links: [['产品介绍', '/reader/'], ['GitHub 项目', 'https://github.com/cropflre/nowen-reader'], ['使用教程', '#/reader/tutorials']]
-    },
-    {
-      id: 'video', name: '弄文影视', title: '在家搭建自己的影视库',
-      description: '整理 NAS 上的电影和剧集，自动匹配海报与资料，支持硬件转码和跨设备续播。',
-      image: 'products/video.webp', alt: '弄文影视深色桌面，展示媒体详情和播放入口',
-      links: [['产品介绍', '/video/'], ['GitHub 项目', 'https://github.com/cropflre/nowen-video'], ['下载版本', 'https://github.com/cropflre/nowen-video/releases'], ['使用教程', '#/video/tutorials']]
-    },
-    {
-      id: 'note', name: '弄文笔记', title: '在自己的工作区里记录和整理',
-      description: '用 Markdown 或富文本写笔记，把日记、任务和附件整理到同一个知识库，支持离线编辑和 NAS 部署。',
-      image: 'note-desktop-editor.png', alt: '弄文笔记桌面，展示目录树、文档列表和正文编辑区',
-      links: [['产品介绍', '#/note'], ['下载弄文笔记', '#/note/download']]
-    }
-  ];
-
-  function productShowcase() {
-    const tabs = SHOWCASE_PRODUCTS.map(({ id, name }, index) => `
-      <button type="button" role="tab" id="showcase-tab-${id}" aria-controls="showcase-${id}"
-        aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${name}</button>`).join('');
-    const slides = SHOWCASE_PRODUCTS.map(({ id, title, description, image, alt, links }, index) => `
-      <div class="showcase-slide" role="tabpanel" id="showcase-${id}" aria-labelledby="showcase-tab-${id}"${index ? ' hidden' : ''}>
-        <div class="showcase-copy">
-          <h3>${title}</h3>
-          <p>${description}</p>
-          <div class="showcase-links">${links.map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}</div>
-        </div>
-        <div class="showcase-image"><img src="assets/images/${image}" alt="${alt}" loading="lazy" decoding="async"></div>
-      </div>`).join('');
-    return `<section class="home-section product-showcase" aria-labelledby="showcase-heading">
-      <div class="section-head"><h2 id="showcase-heading">NOWEN 产品</h2></div>
-      <div class="showcase-toolbar">
-        <div class="showcase-tabs" role="tablist" aria-label="产品幻灯片">${tabs}</div>
-        <div class="showcase-controls">
-          <button type="button" data-showcase-step="-1" aria-label="上一张产品幻灯片"><span aria-hidden="true">←</span></button>
-          <button type="button" data-showcase-step="1" aria-label="下一张产品幻灯片"><span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-      <div class="showcase-slides">${slides}</div>
-      <span class="sr-only" role="status"></span>
-    </section>`;
-  }
-
-  function initProductShowcase() {
-    const showcase = $('.product-showcase');
-    const tabs = $$('[role="tab"]', showcase);
-    const slides = $$('[role="tabpanel"]', showcase);
-    const status = $('[role="status"]', showcase);
-    let current = 0;
-
-    function select(index) {
-      tabs[current].setAttribute('aria-selected', 'false');
-      tabs[current].tabIndex = -1;
-      slides[current].hidden = true;
-      current = (index + tabs.length) % tabs.length;
-      tabs[current].setAttribute('aria-selected', 'true');
-      tabs[current].tabIndex = 0;
-      slides[current].hidden = false;
-    }
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => select(index));
-      tab.addEventListener('keydown', event => {
-        const indices = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 };
-        if (!Object.hasOwn(indices, event.key)) return;
-        event.preventDefault();
-        select(indices[event.key]);
-        tabs[current].focus();
-      });
-    });
-    $$('[data-showcase-step]', showcase).forEach(button => {
-      button.addEventListener('click', () => {
-        select(current + Number(button.dataset.showcaseStep));
-        status.textContent = tabs[current].textContent;
-      });
-    });
-  }
-
   function popularItems() {
     const out = [];
     readyProducts().forEach(p => {
@@ -187,7 +98,7 @@
     </section>`;
   }
 
-  // All three real screenshots share a stable grid; only the active panel is accessible.
+  // All four real screenshots share a stable grid; only the active panel is accessible.
   const heroProducts = [
     {id:'note',name:'弄文笔记'},
     {id:'reader',name:'弄文阅读',title:'Nowen Reader 弄文阅读',
@@ -211,13 +122,26 @@
       notes:[
         ['video-resume','继续观看','把未看完的自有影片放在首页，连接同一服务时可继续播放。','已标出继续观看列表'],
         ['video-discover','今天可以看','浏览个人片库的推荐内容；也可以通过找片和筛选定位影片。','已标出首页推荐与播放入口']
+      ]},
+    {id:'bookmarks',name:'弄文书签',title:'NOWEN Bookmarks 弄文书签',
+      headline:'一页收好常用链接，打开浏览器就能找到自己的常用入口。',
+      detail:'支持 Docker 自托管、分类标签、搜索与深浅主题，也能查看自托管服务的系统状态。',
+      downloadUrl:'https://github.com/cropflre/NOWEN/releases',downloadLabel:'下载 NOWEN Bookmarks',
+      guideUrl:'https://github.com/cropflre/NOWEN/blob/main/README.md',introUrl:'https://github.com/cropflre/NOWEN',
+      screenshot:'assets/images/products/bookmarks.webp',width:1440,height:1024,
+      alt:'弄文书签深色桌面，展示分类书签卡片和系统状态',
+      caption:'NOWEN Bookmarks 官方界面截图 · 分类导航与系统状态',
+      intro:'查看弄文书签 GitHub 项目 →',
+      notes:[
+        ['bookmarks-cards','分类与标签','把常用网站、开发工具和 NAS 入口按分类、标签收好，打开就能找。','已标出分类书签卡片'],
+        ['bookmarks-status','实时系统状态','在页面底部查看系统状态及 CPU、内存、温度和网络指标，具体数据取决于部署环境。','已标出底部系统状态栏']
       ]}
   ];
 
   function homeHero() {
     const heroTitle=raw=>{
       const translated=window.NOWEN_LANGUAGE?.translate(raw)||raw;
-      const pair=/^(Nowen [A-Za-z]+) (.+)$/.exec(translated);
+      const pair=/^(Nowen [A-Za-z]+) (.+)$/i.exec(translated);
       return pair?'<span>'+escapeHtml(pair[1])+'</span> <span>'+escapeHtml(pair[2])+'</span>':escapeHtml(translated);
     };
     const note = `<div class="hero-copy">
@@ -260,14 +184,18 @@
       let content=note;
       if(index){
         const e=escapeHtml;
+        const download=p.downloadUrl||'#/'.concat(p.id,'/download');
+        const guide=p.guideUrl||'#/'.concat(p.id,'/',p.guide);
+        const intro=p.introUrl||'/'.concat(p.id,'/');
+        const more=p.id==='bookmarks'?[]:[['GitHub 项目','https://github.com/cropflre/nowen-'+p.id],['使用教程','#/'+p.id+'/tutorials'],...(p.id==='video'?[['下载版本','https://github.com/cropflre/nowen-video/releases']]:[])];
         content=`<div class="hero-copy"><h1>${heroTitle(p.title)}</h1><p>${e(p.headline)}</p>
-          <div class="hero-links"><a class="hero-download-link" href="#/${p.id}/download">下载 Nowen ${p.id==='reader'?'Reader':'Video'}</a><a class="hero-guide-link" href="#/${p.id}/${p.guide}">查看部署教程</a></div>
+          <div class="hero-links"><a class="hero-download-link" href="${e(download)}">${e(p.downloadLabel||'下载 Nowen '+(p.id==='reader'?'Reader':'Video'))}</a><a class="hero-guide-link" href="${e(guide)}">查看部署教程</a></div>
           <p class="hero-subnote">${e(p.detail)}</p></div>
           <figure class="studio-preview">
             <div class="studio-preview-window"><div class="studio-shot-stage">
               <img class="studio-preview-image" src="${p.screenshot}" alt="${e(p.alt)}" width="${p.width}" height="${p.height}" decoding="async" loading="lazy" />
               ${p.notes.map(([id,,,label])=>`<div class="shot-focus-box is-${id}" data-focus-target="${id}" data-focus-label="${e(label)}" aria-hidden="true"></div>`).join('')}
-            </div><figcaption><span>${e(p.caption)}</span><a href="#/${p.id}">${e(p.intro)}</a></figcaption></div>
+            </div><figcaption><span>${e(p.caption)}</span><span class="home-hero-caption-links"><a href="${e(intro)}">${e(p.intro)}</a>${more.map(([label,url])=>'<a href="'+e(url)+'">'+e(label)+'</a>').join('')}</span></figcaption></div>
             <div class="shot-notes" aria-label="界面旁注">${p.notes.map(([id,title,description])=>`<div class="shot-note-item"><strong>${e(title)}</strong><p>${e(description)}</p><button type="button" class="shot-focus-btn" data-shot-focus="${id}" aria-pressed="false">看示例</button></div>`).join('')}<span class="shot-live-status sr-only" aria-live="polite"></span></div>
           </figure>`;
       }
@@ -278,7 +206,7 @@
         <div class="home-hero-tabs" role="tablist" aria-label="首页产品切换">${heroProducts.map((p,i)=>`<button type="button" role="tab" id="hero-tab-${p.id}" aria-controls="hero-product-${p.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${p.name}</button>`).join('')}</div>
         <div class="home-hero-controls">
           <button type="button" data-hero-step="-1" aria-label="上一款首页产品"><span aria-hidden="true">←</span></button>
-          <span class="home-hero-counter" aria-hidden="true">1 / 3</span>
+          <span class="home-hero-counter" aria-hidden="true">1 / ${heroProducts.length}</span>
           <button type="button" data-hero-step="1" aria-label="下一款首页产品"><span aria-hidden="true">→</span></button>
           <button type="button" class="home-hero-play" aria-label="暂停自动轮播" title="暂停自动轮播"><span aria-hidden="true">Ⅱ</span></button>
         </div>
@@ -363,7 +291,6 @@
     disposeHomeHero();
     $('#appMain').innerHTML = `
       ${homeHero()}
-      ${productShowcase()}
       ${recentSection()}
       <section class="home-section soft-section">
         <div class="section-head">
@@ -379,7 +306,6 @@
     document.body.dataset.view = 'home';
     document.title = 'NOWEN · Nowen Note 弄文笔记与开源工具';
     initHomeHero();
-    initProductShowcase();
     $('#clearRecent')?.addEventListener('click', () => { localStorage.removeItem(RECENT_KEY); renderHome(); });
   }
 

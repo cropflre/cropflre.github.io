@@ -78,8 +78,8 @@ for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',
    const page=await b.newPage({viewport:{width:390,height:844},locale:'zh-CN',reducedMotion:'reduce'});await local(page);
    await page.goto(base+'/?lang=zh-CN#/');
    for(const p of products){
-    await page.locator('#showcase-tab-'+p.id).click();
-    const panel=page.locator('#showcase-'+p.id);
+    await page.locator('#hero-tab-'+p.id).click();
+    const panel=page.locator('#hero-product-'+p.id);
     assert.equal(await panel.locator('a[href="/'+p.id+'/"]').count(),1);
     assert.equal(await panel.locator('a[href="#/'+p.id+'/tutorials"]').count(),1);
    }
