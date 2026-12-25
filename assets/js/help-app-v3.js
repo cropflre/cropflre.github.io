@@ -47,9 +47,10 @@
     const info = productInfo(product);
     if (!info) return { type: 'home' };
     if (info.status !== 'ready' || !collection(product)?.articles) return { type: 'coming', product };
-    // Dedicated Note pages live beside tutorials; explicit slugs avoid historical article collisions.
+    // Dedicated product pages live beside tutorials; explicit slugs avoid historical article collisions.
     if (product === 'note' && !slug) return { type: 'note-site', page: 'note' };
-    if (['note', 'video'].includes(product) && slug === 'tutorials') return { type: 'product', product };
+    if (['note', 'reader', 'video'].includes(product) && slug === 'tutorials') return { type: 'product', product };
+    if (['reader','video'].includes(product) && (!slug || ['download','features','changelog'].includes(slug))) return { type: 'product-site', product, page: slug || 'overview' };
     if (product === 'note' && ['download', 'features', 'changelog'].includes(slug)) return { type: 'note-site', page: slug };
     return slug ? { type: 'article', product, slug } : { type: 'product', product };
   }
@@ -82,13 +83,13 @@
       id: 'reader', name: '弄文阅读', title: '把漫画和小说装进自己的书库',
       description: '自动扫描藏书，按目录或标签找书。支持 Docker、飞牛 fnOS 和 OPDS，也能在手机上接着读。',
       image: 'products/reader.webp', alt: '弄文阅读首页，展示继续阅读、最近添加和书库概览',
-      links: [['GitHub 项目', 'https://github.com/cropflre/nowen-reader'], ['使用教程', '#/reader']]
+      links: [['产品介绍', '/reader/'], ['GitHub 项目', 'https://github.com/cropflre/nowen-reader'], ['使用教程', '#/reader/tutorials']]
     },
     {
       id: 'video', name: '弄文影视', title: '在家搭建自己的影视库',
       description: '整理 NAS 上的电影和剧集，自动匹配海报与资料，支持硬件转码和跨设备续播。',
       image: 'products/video.webp', alt: '弄文影视深色桌面，展示媒体详情和播放入口',
-      links: [['GitHub 项目', 'https://github.com/cropflre/nowen-video'], ['下载版本', 'https://github.com/cropflre/nowen-video/releases'], ['使用教程', '#/video']]
+      links: [['产品介绍', '/video/'], ['GitHub 项目', 'https://github.com/cropflre/nowen-video'], ['下载版本', 'https://github.com/cropflre/nowen-video/releases'], ['使用教程', '#/video/tutorials']]
     },
     {
       id: 'note', name: '弄文笔记', title: '在自己的工作区里记录和整理',
@@ -247,7 +248,7 @@
   function sidebarHtml(productId, active = '') {
     const c = collection(productId); const info = productInfo(productId); const meta = c.meta || {};
     const switcher = readyProducts().filter(p => p.id !== productId).map(p => `<a href="#/${p.id}">${p.icon} ${escapeHtml(p.name)}</a>`).join('');
-    return `<div class="sidebar-product"><a href="#/" class="back-products">← 全部产品</a><div class="sidebar-product-title"><span>${info.icon}</span><div><b>${escapeHtml(info.name)}</b><small>${escapeHtml(info.cn)}</small></div></div>${switcher ? `<div class="product-switch-mini"><small>切换产品</small>${switcher}</div>` : ''}</div>
+    return `<div class="sidebar-product"><a href="#/" class="back-products">← 全部产品</a><div class="sidebar-product-title"><span>${info.icon}</span><div><b>${escapeHtml(info.name)}</b><small>${escapeHtml(info.cn)}</small></div></div>${['reader','video'].includes(productId) ? `<div class="product-switch-mini"><a href="#/${productId}">产品介绍</a><a href="#/${productId}/tutorials">所有教程</a></div>` : ''}${switcher ? `<div class="product-switch-mini"><small>切换产品</small>${switcher}</div>` : ''}</div>
       <nav class="sidebar-nav">${c.groups.map(g => `<section class="side-group"><h3><span>${g.icon}</span>${escapeHtml(g.title)}</h3>${c.articles.filter(a => a.group === g.id).map(a => `<a class="side-link ${a.slug === active ? 'active' : ''}" href="${articleHref(productId, a.slug)}">${escapeHtml(a.title)}</a>`).join('')}</section>`).join('')}</nav>
       ${meta.repoUrl ? `<div class="sidebar-repo"><a href="${meta.repoUrl}" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="${meta.issues}" target="_blank" rel="noopener">问题反馈 ↗</a></div>` : ''}`;
   }
@@ -296,7 +297,7 @@
   function renderArticle(productId, slug) {
     const c = collection(productId); const info = productInfo(productId); const map = articleMap(productId); const article = map[slug] || c.articles[0]; const group = groupFor(productId, article); const meta = c.meta || {};
     saveRecent(productId, article.slug);
-    renderDocsShell(productId, `<article class="article-wrap"><nav class="breadcrumbs"><a href="#/">帮助中心</a><span>/</span><a href="#/${productId}">${escapeHtml(info.name)}</a><span>/</span><span>${escapeHtml(group.title)}</span></nav><div class="article-head"><span class="eyebrow">${group.icon} ${escapeHtml(group.title)}</span><h1>${escapeHtml(article.title)}</h1><p>${escapeHtml(article.summary)}</p><div class="meta-row"><span class="pill">阅读约 ${escapeHtml(article.time)}</span><span class="pill">更新于 ${escapeHtml(article.updated)}</span>${meta.docs ? `<a class="pill link" target="_blank" rel="noopener" href="${meta.docs}">仓库文档 ↗</a>` : ''}</div></div>${figureHtml(article)}<div class="prose" id="articleBody">${article.body}</div><div class="article-feedback"><div><b>没有解决你的问题？</b><span>反馈时建议附上版本、平台、部署方式和复现步骤。</span></div>${meta.issues ? `<a target="_blank" rel="noopener" href="${meta.issues}">前往 GitHub Issues ↗</a>` : ''}</div>${relatedHtml(productId, article)}${pager(productId, article.slug)}</article>`, article.slug);
+    renderDocsShell(productId, `<article class="article-wrap"><nav class="breadcrumbs"><a href="#/">帮助中心</a><span>/</span><a href="#/${productId}${['reader','video'].includes(productId) ? '/tutorials' : ''}">${escapeHtml(info.name)}</a><span>/</span><span>${escapeHtml(group.title)}</span></nav><div class="article-head"><span class="eyebrow">${group.icon} ${escapeHtml(group.title)}</span><h1>${escapeHtml(article.title)}</h1><p>${escapeHtml(article.summary)}</p><div class="meta-row"><span class="pill">阅读约 ${escapeHtml(article.time)}</span><span class="pill">更新于 ${escapeHtml(article.updated)}</span>${meta.docs ? `<a class="pill link" target="_blank" rel="noopener" href="${meta.docs}">仓库文档 ↗</a>` : ''}</div></div>${figureHtml(article)}<div class="prose" id="articleBody">${article.body}</div><div class="article-feedback"><div><b>没有解决你的问题？</b><span>反馈时建议附上版本、平台、部署方式和复现步骤。</span></div>${meta.issues ? `<a target="_blank" rel="noopener" href="${meta.issues}">前往 GitHub Issues ↗</a>` : ''}</div>${relatedHtml(productId, article)}${pager(productId, article.slug)}</article>`, article.slug);
     buildToc();
     initLightbox();
     initFaq();
@@ -407,6 +408,7 @@
     if (route.type === 'home') renderHome();
     else if (route.type === 'product') renderProduct(route.product);
     else if (route.type === 'note-site') window.NowenNoteSite.render(route.page);
+    else if (route.type === 'product-site') window.NowenProductPages.renderHash(route.product,route.page);
     else if (route.type === 'article') renderArticle(route.product, route.slug);
     else renderComing(route.product);
     $('#docsSidebar')?.classList.remove('open');

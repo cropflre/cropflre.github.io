@@ -39,8 +39,8 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       const showcase = page.getByRole('region',{name:'NOWEN 产品'});
       const products = [
         ['弄文书签','https://github.com/cropflre/NOWEN','https://github.com/cropflre/NOWEN/releases'],
-        ['弄文阅读','https://github.com/cropflre/nowen-reader','#/reader'],
-        ['弄文影视','https://github.com/cropflre/nowen-video','https://github.com/cropflre/nowen-video/releases','#/video'],
+        ['弄文阅读','/reader/','https://github.com/cropflre/nowen-reader','#/reader/tutorials'],
+        ['弄文影视','/video/','https://github.com/cropflre/nowen-video','https://github.com/cropflre/nowen-video/releases','#/video/tutorials'],
         ['弄文笔记','#/note','#/note/download']
       ];
       assert.equal(await showcase.getByRole('tab',{selected:true}).innerText(),products[0][0]);
@@ -385,7 +385,7 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       assert.equal(await page.locator('h1').innerText(),'Nowen Note');
       await page.getByRole('tab',{name:'Nowen Reader'}).click();
       assert.equal(await page.getByRole('tabpanel').getByRole('heading').innerText(),'Your own library of comics and novels');
-      assert.equal(await page.getByRole('link',{name:'User guides'}).getAttribute('href'),'#/reader');
+      assert.equal(await page.getByRole('link',{name:'User guides'}).getAttribute('href'),'#/reader/tutorials');
       await page.getByRole('tab',{name:'Nowen Video'}).click();
       assert.equal(await page.getByRole('tabpanel').getByRole('heading').innerText(),'Build your own home media library');
       const noChineseUI=async()=>assert.deepEqual(await page.evaluate(()=>{
@@ -604,7 +604,7 @@ for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',
     const page=await browser.newPage({locale:'zh-CN',viewport:{width:390,height:844},reducedMotion:'reduce'});
     try{
       await page.route('https://api.github.com/**',fakeApi);
-      await page.goto(base+'/?lang=zh-CN#/video');
+      await page.goto(base+'/?lang=zh-CN#/video/tutorials');
       await page.locator('h1').filter({hasText:'Nowen Video 使用教程'}).waitFor();
       assert.equal(await page.locator('.guide-grid .guide-group-card a').count(),23);
       assert.ok(await page.locator('.hero-shell').count()===0);
@@ -628,7 +628,7 @@ for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',
       await page.locator('h1').filter({hasText:'Remux'}).waitFor();
       assert.ok(await page.locator('#articleBody a[href="https://github.com/cropflre/nowen-video/releases/tag/v1.3.9"]').count());
       for(const lang of name==='Chromium'?['en','zh-TW','ja','ko']:['en']){
-        await page.goto(base+'/?lang='+lang+'#/video');
+        await page.goto(base+'/?lang='+lang+'#/video/tutorials');
         await page.locator('.guide-grid').waitFor();
         assert.equal(await page.locator('.guide-grid .guide-group-card a').count(),23);
         assert.notEqual(await page.locator('.guide-grid a[href="#/video/libraries"] span').innerText(),'创建媒体库与目录扫描');

@@ -38,7 +38,7 @@ test('common labels and dynamic messages cover all localized languages',()=>{
   }
 });
 test('all primary entry pages load locale catalogs before the runtime',()=>{
-  for(const file of ['index.html','note/index.html','download/index.html']){
+  for(const file of ['index.html','note/index.html','reader/index.html','video/index.html','download/index.html']){
     const html=fs.readFileSync(path.join(root,file),'utf8');
     for(const locale of ['en','zh-tw','ja','ko','common']){
       const catalog=html.indexOf('site-language-'+locale+'.js');

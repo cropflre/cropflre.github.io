@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#fafaf7" />
+<title>Nowen Reader 弄文阅读 · 产品介绍 · NOWEN</title>
+<meta name="description" content="面向 NAS 与个人服务器的轻量阅读平台。在自己的设备上扫描、整理和阅读藏书，保留独立书库、阅读进度与多端访问。" />
+<link rel="canonical" href="https://nowen.cn/reader/" />
+<meta property="og:title" content="Nowen Reader 弄文阅读 · 产品介绍 · NOWEN" />
+<meta property="og:description" content="面向 NAS 与个人服务器的轻量阅读平台。在自己的设备上扫描、整理和阅读藏书，保留独立书库、阅读进度与多端访问。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://nowen.cn/reader/" />
+<meta property="og:image" content="https://nowen.cn/assets/help/reader/v131/02-home.png" />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="stylesheet" href="../assets/css/help-v2.css" />
+<link rel="stylesheet" href="../assets/css/note-site-v1.css" />
+<link rel="stylesheet" href="../assets/css/nowen-ui-v2.css" />
+<link rel="stylesheet" href="../assets/css/product-pages-v1.css" />
+<link rel="stylesheet" href="../assets/css/site-icp.css" />
+<link rel="stylesheet" href="../assets/css/site-language.css" />
+<script>
+(() => {
+ let saved; try {saved=localStorage.getItem('nowen-help-theme');}catch{}
+ const dark=saved ? saved==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+ document.documentElement.dataset.theme=dark?'dark':'light';
+})();
+</script>
+<script defer src="../assets/js/site-language-en.js"></script>
+<script defer src="../assets/js/site-language-zh-tw.js"></script>
+<script defer src="../assets/js/site-language-ja.js"></script>
+<script defer src="../assets/js/site-language-ko.js"></script>
+<script defer src="../assets/js/site-language-common.js"></script>
+<script defer src="../assets/js/site-language.js"></script>
+<script defer src="../assets/js/product-pages-v1.js"></script>
+<script defer src="../assets/js/site-visits-config.js"></script>
+<script defer src="../assets/js/site-visits.js"></script>
+</head><body data-product-landing="reader" data-view="note-site"><main id="productMain">
+<div class="note-site product-site" data-product="reader" data-product-section="overview"><nav class="note-navigation" aria-label="产品介绍"><a class="note-back" href="../#/">← 帮助中心</a><div class="note-nav-items"><a class="is-current" href="./" aria-current="page">产品介绍</a><a class="" href="../#/reader/download">下载</a><a class="" href="../#/reader/features">功能</a><a class="" href="../#/reader/changelog">版本</a><a class="" href="../#/reader/tutorials">所有教程</a></div><div class="product-page-tools"><button type="button" id="productThemeToggle" class="product-page-theme" aria-label="切换明暗主题" title="切换明暗主题">◐</button></div></nav><section class="note-hero note-hero-product"><div class="note-hero-text"><div class="note-identity"><img src="../assets/images/nowen-brand-icon.png" width="40" height="40" alt="" /><span class="note-kicker">弄文阅读 · 开源 · 自托管</span></div><h1><span>Nowen Reader</span> <span>弄文阅读</span></h1><p>把漫画和小说装进自己的书库。 面向 NAS 与个人服务器的轻量阅读平台。在自己的设备上扫描、整理和阅读藏书，保留独立书库、阅读进度与多端访问。</p><div class="note-actions"><a class="note-cta" href="../#/reader/download">下载 Nowen Reader</a><a class="note-secondary" href="../#/reader/nas">查看部署教程</a><a class="note-quiet" href="https://reader.nowen.cn/" target="_blank" rel="noopener noreferrer">在线体验 ↗</a><a class="note-quiet" href="https://github.com/cropflre/nowen-reader" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><p class="note-fine">公开演示仅供体验，请勿上传重要或私人资料。</p></div><div class="note-hero-art"><img src="../assets/help/reader/v131/02-home.png" alt="弄文阅读 v1.3.1 Web 首页实图" loading="eager" decoding="async" fetchpriority="high" /></div></section><section class="note-section"><div class="note-section-heading"><h2>平时能用来做什么</h2><p>在自己的 NAS 或电脑启动完整版，然后创建书库。Cloudflare 轻量上传版的能力与 Docker 完整版不同。</p></div><div class="note-values"><article><b>自己的漫画与小说书库</b><p>分类型创建书库，扫描目录和常见电子书格式，按分类、标签与搜索查找作品。</p></article><article><b>漫画阅读与精细设置</b><p>漫画阅读器提供单页、双页、长条模式及适合设备的显示设置。</p></article><article><b>小说目录作品与跨卷阅读</b><p>支持将多卷 TXT 整理成目录作品，可在阅读器选择分卷并继续阅读。</p></article><article><b>Web、Android 与阅读进度</b><p>通过网页、支持的 PWA 或 Android 客户端连接同一服务和账号，继续阅读。</p></article></div><div class="note-inline-links"><a class="note-secondary" href="../#/reader/features">查看完整功能 →</a></div></section><section class="note-section note-release-highlight"><div class="note-section-heading"><span>正式发布</span><h2>v1.3.1 更新亮点</h2><p>2026-12-19</p></div><div class="note-values"><article><b>目录作品和跨卷导航</b><p>v1.3.1 支持可选小说目录作品以及跨卷阅读导航。</p><a class="note-quiet" href="../#/reader/novel-series">了解更多 →</a></article><article><b>Docker 权限修复</b><p>启动时修复运行数据与缓存子目录的权限逻辑。</p><a class="note-quiet" href="../#/reader/nas">了解更多 →</a></article><article><b>默认 IPv4 与安全连接</b><p>修复默认公开 IPv6 监听，IPv6 由安装向导按需选择。</p><a class="note-quiet" href="../#/reader/proxy">了解更多 →</a></article></div><p class="note-fine">截图与指南基于正式标签 v1.3.1；Android 真机和 NAS/Cloudflare 安装的具体条件取决于设备与部署环境。</p><div class="note-inline-links"><a class="note-secondary" href="../#/reader/changelog">查看版本说明 →</a><a class="note-quiet" href="https://github.com/cropflre/nowen-reader/releases/tag/v1.3.1" target="_blank" rel="noopener noreferrer">GitHub 正式 Release ↗</a></div></section><section class="note-section"><div class="note-section-heading"><h2>真实界面，一眼看懂</h2><p>以下为正式标签 Web 实图，使用隔离演示数据。手机宽度截图不是 Android 原生截图。</p></div><div class="note-shot-grid"><figure><img src="../assets/help/reader/v131/03-books.png" alt="书库管理与筛选" loading="lazy" decoding="async" /><figcaption>书库管理与筛选</figcaption></figure><figure class="note-shot-mobile"><img src="../assets/help/reader/v131/21-mobile-books.png" alt="手机 Web 书库界面" loading="lazy" decoding="async" /><figcaption>手机 Web 书库界面</figcaption></figure></div></section><section class="note-section"><div class="note-section-heading"><h2>三步搭建自己的服务</h2></div><div class="note-steps"><div><b>01</b><h3>准备服务端和数据目录</h3><p>下载 Compose，按实际设备修改书库路径与端口。</p></div><div><b>02</b><h3>添加自己有权使用的媒体</h3><p>创建漫画或小说库，选择已挂载目录，扫描合法藏书。</p></div><div><b>03</b><h3>连接设备，开始使用</h3><p>同一账号连接 Web 或 Android，按自己的节奏阅读。</p></div></div><div class="note-inline-links"><a class="note-secondary" href="../#/reader/quick-start">快速入门 →</a><a class="note-quiet" href="../#/reader/tutorials">所有教程</a></div></section><section class="note-section note-download-teaser"><div><h2>准备开始？</h2><p>在自己的 NAS 或电脑启动完整版，然后创建书库。Cloudflare 轻量上传版的能力与 Docker 完整版不同。</p></div><div class="note-actions"><a class="note-cta" href="../#/reader/download">选择安装方式 →</a><a class="note-secondary" href="../#/reader/quick-start">快速入门 →</a></div></section><footer class="note-site-footer"><span>NOWEN · 弄文阅读</span><div><a class="" href="../#/reader/tutorials">所有教程</a><a class="" href="https://community.nowen.cn" target="_blank" rel="noopener noreferrer">弄文社区 ↗</a><a class="" href="https://github.com/cropflre/nowen-reader/issues" target="_blank" rel="noopener noreferrer">反馈问题 ↗</a><a class="" href="../#/note">弄文笔记</a><a class="" href="../#/video">弄文影视</a></div></footer></div>
+</main>
+<div class="site-icp-footer" aria-label="网站备案信息">
+  <div class="site-visit-stats" hidden role="group" aria-label="网站访问统计">
+    <span class="site-visit-stat">累计浏览 <strong id="nowen_site_pv">—</strong> 次</span>
+    <span class="site-visit-divider" aria-hidden="true"></span>
+    <span class="site-visit-stat">独立访客 <strong id="nowen_site_uv">—</strong> 人</span>
+  </div>
+  <div class="site-icp-meta">
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026067978号-1</a>
+    <span class="site-icp-provider">· <a href="/site-analytics/">统计说明与隐私</a></span>
+  </div>
+</div>
+</body></html>

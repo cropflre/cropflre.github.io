@@ -8,6 +8,8 @@ const root = path.resolve(__dirname, '..');
 const pages = [
   ['index.html', 'assets/css/site-icp.css'],
   ['note/index.html', '../assets/css/site-icp.css'],
+  ['reader/index.html', '../assets/css/site-icp.css'],
+  ['video/index.html', '../assets/css/site-icp.css'],
   ['download/index.html', '../assets/css/site-icp.css'],
   ['privacy/index.html', '../assets/css/site-icp.css'],
   ['privacy/en/index.html', '../../assets/css/site-icp.css'],

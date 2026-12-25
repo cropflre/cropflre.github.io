@@ -1,0 +1,20 @@
+/* Reader & Video use Note's existing theme and page primitives. All additions scoped. */
+.product-site .note-values a.note-quiet {display:inline-block;margin-top:12px}
+.product-site .note-hero-art img {object-fit:contain;aspect-ratio:16/10;display:block}
+.product-site .note-hero-text,.product-site .note-section,.product-site .note-actions {min-width:0}
+.product-site .note-shot-grid img {display:block}
+.product-site .product-feature-image {height:190px;background:var(--color-bg-tertiary);border-bottom:1px solid var(--color-border);overflow:hidden}
+.product-site .product-feature-image img {display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.product-site .product-download-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+.product-site .product-download-card {background:var(--color-bg-secondary);border:1px solid var(--color-border);border-radius:var(--note-radius);padding:24px;min-width:0}
+.product-site .product-download-card h2 {font-size:20px;line-height:1.4;overflow-wrap:anywhere;margin:0 0 12px}
+.product-site .product-download-card p {font-size:14px;color:var(--color-text-secondary);line-height:1.8;margin:0}
+.product-site a:focus-visible,.product-site button:focus-visible {outline:2px solid var(--color-primary);outline-offset:3px}
+.product-site .product-page-tools {display:flex;align-items:center;gap:8px}
+.product-site .product-page-theme {min-width:40px;min-height:36px;background:var(--color-bg-secondary);border:1px solid var(--color-border);border-radius:8px;color:var(--color-text-primary);font-size:19px;cursor:pointer}
+.product-site .note-navigation {flex-wrap:wrap}
+.product-site .note-hero-text h1 {font-size:clamp(36px,4.1vw,58px);overflow-wrap:anywhere}
+.product-site .note-hero-text h1 span {display:inline-block;white-space:nowrap;max-width:100%}
+@media(max-width:760px){.product-site .product-download-grid {grid-template-columns:1fr}.product-site .product-download-card{padding:18px}.product-site .note-navigation{row-gap:7px;align-items:flex-start}.product-site .note-feature-copy p{min-height:0}.product-site .product-feature-image{height:180px}}
+@media(max-width:510px){.product-site .note-hero-art img{aspect-ratio:auto}.product-site .product-page-tools{min-height:36px}.product-site .note-steps>div{padding:18px}}
+@media(prefers-reduced-motion:reduce){.product-site *{transition:none!important;scroll-behavior:auto!important}}

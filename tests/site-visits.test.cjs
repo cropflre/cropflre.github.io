@@ -2,7 +2,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
-const pages=[['index.html','assets/js/'],['note/index.html','../assets/js/'],['download/index.html','../assets/js/'],['privacy/index.html','../assets/js/'],['privacy/en/index.html','../../assets/js/']];
+const pages=[['index.html','assets/js/'],['note/index.html','../assets/js/'],['reader/index.html','../assets/js/'],['video/index.html','../assets/js/'],['download/index.html','../assets/js/'],['privacy/index.html','../assets/js/'],['privacy/en/index.html','../../assets/js/']];
 for(const [p,dir] of pages) test(p+' has self-hosted stats and retains ICP',()=>{
  const html=fs.readFileSync(path.join(root,p),'utf8');
  for(const id of ['nowen_site_pv','nowen_site_uv']) assert.equal(html.split('id="'+id+'"').length-1,1);
