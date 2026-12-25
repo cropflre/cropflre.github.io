@@ -18,7 +18,7 @@ for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',
    try{
      const page=await browser.newPage({locale:'zh-CN',viewport:{width:390,height:844},reducedMotion:'reduce'});
      const errors=[];page.on('pageerror',e=>errors.push(e.message));
-     await page.goto(base+'/?lang=zh-CN#/reader');await page.locator('.guide-grid').waitFor();assert.equal(await page.locator('.guide-grid a').count(),25);
+     await page.goto(base+'/?lang=zh-CN#/reader/tutorials');await page.locator('.guide-grid').waitFor();assert.equal(await page.locator('.guide-grid a').count(),25);
      await page.getByRole('link',{name:/小说目录作品：多卷 TXT 合并与跨卷阅读/}).last().click();
      await page.locator('h1').filter({hasText:'跨卷阅读'}).waitFor();
      const images=page.locator('#articleBody img');assert.equal(await images.count(),5);
