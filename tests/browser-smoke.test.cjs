@@ -292,10 +292,10 @@ test('NOWEN UI v2: branded home, light/dark, responsive and reduced-motion suppo
       await page.evaluate(value=>localStorage.setItem('nowen-help-theme',value),theme);
       await page.reload();
       assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
-      assert.match(await page.locator('.hero-copy h1').innerText(),/Nowen Note 弄文笔记/);
+      assert.match(await page.locator('.home-hero-panel:not([hidden]) .hero-copy h1').textContent(),/Nowen Note 弄文笔记/);
       assert.equal(await page.locator('input[type="search"]').count(),1);
-      assert.equal(await page.locator('.studio-preview-image').count(),1);
-      assert.equal(await page.locator('.shot-note-item').count(),2);
+      assert.equal(await page.locator('.home-hero-panel:not([hidden]) .studio-preview-image').count(),1);
+      assert.equal(await page.locator('.home-hero-panel:not([hidden]) .shot-note-item').count(),2);
       assert.equal(await page.getByRole('tablist',{name:'产品幻灯片'}).getByRole('tab').count(),4);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://nowen.cn/');
       assert.equal(await page.locator('a.header-download').getAttribute('href'),'#/note/download');
@@ -321,7 +321,7 @@ test('NOWEN UI v2: branded home, light/dark, responsive and reduced-motion suppo
     await page.goto(base+'/#/');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
     assert.equal(await page.locator('.studio-float').count(),0);
-    assert.equal(await page.locator('.shot-note-item').count(),2);
+    assert.equal(await page.locator('.home-hero-panel:not([hidden]) .shot-note-item').count(),2);
     assert.equal(await page.locator('a[href="http://nowen.cn/"]').count(),0);
     await page.goto(base+'/#/note');
     assert.equal(await page.locator('.note-hero-art img').getAttribute('loading'),'eager');
@@ -382,12 +382,13 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       await language.waitFor();
       assert.equal(await language.inputValue(),'en');
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
-      assert.equal(await page.locator('h1').innerText(),'Nowen Note');
-      await page.getByRole('tab',{name:'Nowen Reader'}).click();
-      assert.equal(await page.getByRole('tabpanel').getByRole('heading').innerText(),'Your own library of comics and novels');
-      assert.equal(await page.getByRole('link',{name:'User guides'}).getAttribute('href'),'#/reader/tutorials');
-      await page.getByRole('tab',{name:'Nowen Video'}).click();
-      assert.equal(await page.getByRole('tabpanel').getByRole('heading').innerText(),'Build your own home media library');
+      assert.equal(await page.locator('.home-hero-panel:not([hidden]) h1').innerText(),'Nowen Note');
+      const lowerShowcase=page.locator('.product-showcase');
+      await lowerShowcase.getByRole('tab',{name:'Nowen Reader'}).click();
+      assert.equal(await lowerShowcase.getByRole('tabpanel').getByRole('heading').innerText(),'Your own library of comics and novels');
+      assert.equal(await lowerShowcase.getByRole('link',{name:'User guides'}).getAttribute('href'),'#/reader/tutorials');
+      await lowerShowcase.getByRole('tab',{name:'Nowen Video'}).click();
+      assert.equal(await lowerShowcase.getByRole('tabpanel').getByRole('heading').innerText(),'Build your own home media library');
       const noChineseUI=async()=>assert.deepEqual(await page.evaluate(()=>{
         const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;const unexpected=[];
         while((node=walker.nextNode())){const el=node.parentElement;
@@ -475,7 +476,7 @@ for(const [engineName,engine] of [['Chromium',chromium],['Firefox',firefox],['We
           assert.equal(await select.locator('option:checked').innerText(),letter);
           const translated=await page.evaluate(()=>window.NOWEN_LANGUAGE.translate('查看部署教程'));
           assert.notEqual(translated,'查看部署教程');
-          assert.equal(await page.locator('.hero-guide-link').innerText(),translated);
+          assert.equal(await page.locator('.home-hero-panel:not([hidden]) .hero-guide-link').innerText(),translated);
           assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,locale+' home overflow');
           await page.locator('#themeToggle').click();
           assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');

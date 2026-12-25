@@ -937,3 +937,40 @@ body[data-view="home"] #appMain:before {display:none}
   .shot-focus-box.is-active {animation:none!important}
   *,*::before,*::after {transition-duration:.001ms!important;animation-duration:.001ms!important}
 }
+
+/* Homepage: one product hero, three genuine interfaces. Grid preserves geometry on rotation. */
+.home-hero-carousel .home-hero-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.home-hero-tabs {display:flex;flex-wrap:wrap;gap:5px;min-width:0;padding:4px;background:var(--color-bg-tertiary);border:1px solid var(--color-border);border-radius:12px}
+.home-hero-tabs button,.home-hero-controls button {font:inherit;cursor:pointer;min-height:36px;border:1px solid transparent;border-radius:8px;color:var(--color-text-secondary);background:transparent;font-size:13px;font-weight:650}
+.home-hero-tabs button {padding:7px 13px;white-space:nowrap}
+.home-hero-tabs button[aria-selected="true"] {background:var(--color-bg-secondary);color:var(--color-primary);border-color:var(--color-border);box-shadow:var(--color-shadow)}
+.home-hero-controls {display:flex;align-items:center;gap:7px}
+.home-hero-controls button {min-width:36px;padding:0 8px;background:var(--color-bg-secondary);border-color:var(--color-border)}
+.home-hero-controls button:hover,.home-hero-tabs button:hover {color:var(--color-primary)}
+.home-hero-carousel button:focus-visible {outline:2px solid var(--color-primary);outline-offset:3px}
+.home-hero-counter {min-width:38px;text-align:center;font-size:12px;color:var(--color-text-muted);font-variant-numeric:tabular-nums}
+.home-hero-stage {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-items:start}
+.home-hero-panel {grid-area:1/1/3/2;display:grid;grid-template-rows:subgrid;min-width:0;visibility:visible}
+.home-hero-panel[hidden] {display:grid!important;visibility:hidden;pointer-events:none}
+.home-hero-panel .hero-copy,.home-hero-panel .studio-preview {min-width:0}
+.home-hero-panel:not(#hero-product-note) .studio-preview-image {aspect-ratio:16/10;object-fit:contain;object-position:center}
+.home-hero-panel .shot-focus-box.is-reader-books {left:8.2%;top:35%;width:69%;height:33%}
+.home-hero-panel .shot-focus-box.is-reader-library {left:79%;top:37%;width:20%;height:23%}
+.home-hero-panel .shot-focus-box.is-video-resume {left:17%;top:20.5%;width:17%;height:24.5%}
+.home-hero-panel .shot-focus-box.is-video-discover {left:16.7%;top:52%;width:81%;height:47%}
+@supports not (grid-template-rows:subgrid) {
+  .home-hero-stage {grid-template-rows:auto}
+  .home-hero-panel {grid-area:1/1;grid-template-rows:auto 1fr}
+}
+@media(max-width:600px) {
+ .home-hero-carousel .home-hero-toolbar{gap:8px;margin-bottom:20px}
+ .home-hero-tabs {gap:3px}
+ .home-hero-tabs button {padding:7px 9px}
+ .home-hero-panel .hero-copy h1{overflow-wrap:anywhere}
+}
+
+.home-hero-panel .hero-copy h1 span {display:inline-block;white-space:nowrap;max-width:100%}
+@media(prefers-reduced-motion:no-preference){
+  .home-hero-panel:not([hidden]) {animation:homeHeroReveal .22s ease-out both}
+  @keyframes homeHeroReveal {from{opacity:.65}to{opacity:1}}
+}
