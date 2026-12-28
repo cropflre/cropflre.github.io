@@ -500,7 +500,7 @@ for(const [engineName,engine] of [['Chromium',chromium],['Firefox',firefox],['We
 }
 
 for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',webkit]]){
-  test(name+': candidate Note illustrated tutorials and mobile layout',async()=>{
+  test(name+': released Note illustrated tutorials and mobile layout',async()=>{
     const browser=await engine.launch({headless:true});
     const page=await browser.newPage({locale:'zh-CN',viewport:{width:390,height:844}});
     try{
