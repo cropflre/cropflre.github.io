@@ -7,34 +7,35 @@ const S = require('../assets/js/note-release-v1.js');
 const root = path.resolve(__dirname, '..');
 const snapshot = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/nowen-note-stable.json'), 'utf8'));
 const official = S.validateRelease(snapshot);
+const legacy = S.validateRelease(require('./fixtures/nowen-note-v166-release.json'));
 
-test('fallback is verified v1.6.6 with supported installation assets', () => {
-  assert.equal(official.version, 'v1.6.6');
+test('fallback is verified v1.6.7 with supported installation assets', () => {
+  assert.equal(official.version, 'v1.6.7');
   assert.equal(official.assets.length, 11);
-  assert.ok(official.assets.every(a=>a.url.startsWith('https://github.com/cropflre/nowen-note/releases/download/v1.6.6/')));
+  assert.ok(official.assets.every(a=>a.url.startsWith('https://github.com/cropflre/nowen-note/releases/download/v1.6.7/')));
   assert.ok(official.assets.every(a=>!/\.blockmap|\.ya?ml$/i.test(a.name)));
 });
-test('matrix maps real v1.6.6 packages and excludes Lite installers absent from the release', () => {
+test('matrix maps real v1.6.7 packages and excludes Lite installers absent from the release', () => {
   const m=S.matrix(official);
-  assert.equal(m.winSetup.name,'Nowen-Note-1.6.6-setup.exe');
-  assert.equal(m.winPortable.name,'Nowen-Note-1.6.6-portable.exe');
+  assert.equal(m.winSetup.name,'Nowen-Note-1.6.7-setup.exe');
+  assert.equal(m.winPortable.name,'Nowen-Note-1.6.7-portable.exe');
   assert.equal(m.winLiteSetup,undefined);
   assert.equal(m.winLitePortable,undefined);
-  assert.equal(m.macArm.name,'Nowen-Note-1.6.6-arm64.dmg');
-  assert.equal(m.macIntel.name,'Nowen-Note-1.6.6-x64.dmg');
-  assert.equal(m.linuxAppImage.name,'Nowen-Note-1.6.6-x86_64.AppImage');
-  assert.equal(m.linuxDeb.name,'Nowen-Note-1.6.6-amd64.deb');
+  assert.equal(m.macArm.name,'Nowen-Note-1.6.7-arm64.dmg');
+  assert.equal(m.macIntel.name,'Nowen-Note-1.6.7-x64.dmg');
+  assert.equal(m.linuxAppImage.name,'Nowen-Note-1.6.7-x86_64.AppImage');
+  assert.equal(m.linuxDeb.name,'Nowen-Note-1.6.7-amd64.deb');
   assert.equal(m.linuxLiteAppImage,undefined);
   assert.equal(m.linuxLiteDeb,undefined);
-  assert.equal(m.androidApk.name,'Nowen-Note-1.6.6.apk');
-  assert.equal(m.fnosFpk.name,'nowen-note-1.6.6.fpk');
+  assert.equal(m.androidApk.name,'Nowen-Note-1.6.7.apk');
+  assert.equal(m.fnosFpk.name,'nowen-note-1.6.7.fpk');
   assert.equal(m.fnosNativeX64,undefined);
   assert.equal(m.fnosNativeArm64,undefined);
   assert.equal(m.ugosAmd64,undefined);
   assert.equal(m.ugosArm64,undefined);
-  assert.equal(m.clipperZip.name,'nowen-clipper-0.5.0.zip');
-  assert.equal(m.clipperEdgeZip.name,'nowen-clipper-0.5.0-edge.zip');
-  assert.equal(m.clipperFirefoxZip.name,'nowen-clipper-0.5.0-firefox.zip');
+  assert.equal(m.clipperZip,undefined);
+  assert.equal(m.clipperEdgeZip,undefined);
+  assert.equal(m.clipperFirefoxZip,undefined);
 });
 test('verified R2 mirror only replaces exact current GitHub release assets and preserves fallback', async () => {
   const chosen=[
@@ -45,13 +46,13 @@ test('verified R2 mirror only replaces exact current GitHub release assets and p
     'nowen-clipper-0.5.0-edge.zip','nowen-clipper-0.5.0-firefox.zip',
     'nowen-clipper-0.5.0.zip'
   ];
-  const manifest={schema:1,version:official.version,assets:chosen.map(name=>{
-    const a=official.assets.find(x=>x.name===name);
-    assert.ok(a,'GitHub-verified fallback must include '+name);
+  const manifest={schema:1,version:legacy.version,assets:chosen.map(name=>{
+    const a=legacy.assets.find(x=>x.name===name);
+    assert.ok(a,'GitHub-verified v1.6.6 fallback must include '+name);
     return {name,size:a.size};
   })};
   const seen=[];
-  const mirrored=await S.resolveMirrors(official,async (url,opts)=>{
+  const mirrored=await S.resolveMirrors(legacy,async (url,opts)=>{
     seen.push(url); assert.equal(opts.mode,'cors');
     return {ok:true,json:async()=>manifest};
   });
@@ -60,7 +61,7 @@ test('verified R2 mirror only replaces exact current GitHub release assets and p
   assert.equal(mirrored.assets.find(a=>a.name==='Nowen-Note-1.6.6-setup.exe').url,
     'https://download.nowen.cn/v1.6.6/Nowen-Note-1.6.6-setup.exe');
   assert.equal(mirrored.assets.find(a=>a.name==='Nowen-Note-1.6.6-setup.exe').githubUrl,
-    official.assets.find(a=>a.name==='Nowen-Note-1.6.6-setup.exe').url);
+    legacy.assets.find(a=>a.name==='Nowen-Note-1.6.6-setup.exe').url);
   assert.equal(S.matrix(mirrored).fnosFpk.url,
     'https://download.nowen.cn/v1.6.6/nowen-note-1.6.6.fpk');
   for(const unsupported of ['Nowen-Note-1.6.6-portable.exe']){
@@ -76,13 +77,21 @@ test('verified R2 mirror only replaces exact current GitHub release assets and p
     {...manifest,assets:manifest.assets.map((a,i)=>i===0?{...a,name:'evil.exe'}:a)}
   ];
   for(const bad of invalidCases) {
-    const unchanged=await S.resolveMirrors(official,async()=>({ok:true,json:async()=>bad}));
-    assert.equal(unchanged,official,'Bad or stale R2 manifest must retain GitHub links');
+    const unchanged=await S.resolveMirrors(legacy,async()=>({ok:true,json:async()=>bad}));
+    assert.equal(unchanged,legacy,'Bad or stale R2 manifest must retain GitHub links');
   }
-  assert.equal(await S.resolveMirrors(official,async()=>({ok:false,status:404})),official);
-  assert.equal(await S.resolveMirrors(official,async()=>{throw new Error('network blocked');}),official);
+  assert.equal(await S.resolveMirrors(legacy,async()=>({ok:false,status:404})),legacy);
+  assert.equal(await S.resolveMirrors(legacy,async()=>{throw new Error('network blocked');}),legacy);
 });
 
+test('new release without verified R2 manifest stays on GitHub and shows no plugin ZIP',async()=> {
+  assert.equal(await S.resolveMirrors(official,async()=>({ok:false,status:404})),official);
+  assert.equal(S.matrix(official).clipperZip,undefined);
+  assert.equal(S.matrix(official).ugosAmd64,undefined);
+  assert.equal(S.matrix(official).fnosNativeX64,undefined);
+  assert.equal(S.matrix(official).fnosFpk.name,'nowen-note-1.6.7.fpk');
+  assert.ok(snapshot.assets.every(a=>/^sha256:[a-f0-9]{64}$/.test(a.digest)));
+});
 test('rejects drafts, prereleases, malformed tags, redirected or executable URLs', () => {
   for (const fields of [{draft:true}, {prerelease:true}, {tag_name:'v1.5.2-rc.1'},
     {html_url:'https://attacker.example/releases/tag/v1.5.2'}]) {
@@ -119,7 +128,7 @@ test('API failure uses verified local manifest and does not confuse failure with
       {ok:true,json:async()=>snapshot} : {ok:false,status:403}
   });
   assert.equal(result.source,'fallback');
-  assert.equal(result.release.version,'v1.6.6');
+  assert.equal(result.release.version,'v1.6.7');
   assert.deepEqual(seen,['fallback']);
 });
 test('fresh cache avoids API fetch; stale cache permits a new formal release', async () => {
@@ -132,11 +141,11 @@ test('fresh cache avoids API fetch; stale cache permits a new formal release', a
   const second=await S.load(null,{storage,fetch:fetcher,now:100100});
   assert.equal(second.source,'cached');
   assert.equal(calls,2+1); // first manifest + API, second manifest
-  const next={...snapshot,tag_name:'v1.6.7',html_url:'https://github.com/cropflre/nowen-note/releases/tag/v1.6.7',assets:[]};
+  const next={...snapshot,tag_name:'v1.6.8',html_url:'https://github.com/cropflre/nowen-note/releases/tag/v1.6.8',assets:[]};
   const newer=await S.load(null,{storage,fetch:async url=>({
     ok:true,json:async()=>url.includes('api.github.com')?next:snapshot
   }),now:100000+11*60*1000});
-  assert.equal(newer.release.version,'v1.6.7');
+  assert.equal(newer.release.version,'v1.6.8');
   assert.deepEqual(Object.keys(S.matrix(newer.release)),[]);
 });
 test('stale API release cannot replace newer verified fallback',async()=>{
@@ -145,10 +154,10 @@ test('stale API release cannot replace newer verified fallback',async()=>{
   const result=await S.load(null,{storage:null,fetch:async url=>({
     ok:true,json:async()=>url.includes('api.github.com')?old:snapshot
   })});
-  assert.equal(result.release.version,'v1.6.6');
+  assert.equal(result.release.version,'v1.6.7');
   assert.equal(result.source,'fallback');
 });
-test('a newly verified v1.6.6 fallback supersedes a cached older v1.5.3',async()=>{
+test('a newly verified v1.6.7 fallback supersedes a cached older v1.5.3',async()=>{
   const old={...snapshot,tag_name:'v1.5.3',
     html_url:'https://github.com/cropflre/nowen-note/releases/tag/v1.5.3',assets:[]};
   const cache=new Map([['nowen-note-release-v2',JSON.stringify({at:100000,data:old})]]);
@@ -156,13 +165,13 @@ test('a newly verified v1.6.6 fallback supersedes a cached older v1.5.3',async()
     getItem:k=>cache.get(k)||null,setItem:(k,v)=>cache.set(k,v)
   },fetch:async url=>url.includes('api.github.com')
     ? {ok:false,status:429} : {ok:true,json:async()=>snapshot}});
-  assert.equal(result.release.version,'v1.6.6');
+  assert.equal(result.release.version,'v1.6.7');
   assert.equal(result.source,'fallback');
 });
-test('product and static pages describe the current v1.6.6 release',()=>{
+test('product and static pages describe the current v1.6.7 release',()=>{
   for (const file of ['assets/js/note-site-v1.js','note/index.html','download/index.html']) {
     const site=fs.readFileSync(path.join(root,file),'utf8');
-    assert.match(site,/v1\.6\.6 已正式发布/);
+    assert.match(site,/v1\.6\.7 已正式发布/);
     assert.match(site,/AMD64.{0,8}ARM64/);
     assert.doesNotMatch(site,/v1\.6\.0 规划/);
   }

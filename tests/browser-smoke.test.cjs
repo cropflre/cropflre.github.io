@@ -40,6 +40,7 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       assert.equal(await hero.getByRole('tab').count(),4);
       assert.equal(await page.locator('.product-showcase').count(),0);
       assert.equal(await hero.getByRole('tab',{selected:true}).innerText(),'弄文笔记');
+      assert.equal(await hero.locator('a[href="#/note/changelog"]').innerText(),'查看 v1.6.7 更新 →');
       for(const id of ['note','reader','video','bookmarks']){
         await hero.locator('#hero-tab-'+id).click();
         await hero.locator('#hero-product-'+id+':not([hidden])').waitFor({state:'visible'});
@@ -63,15 +64,15 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
     try {
       await page.goto(base + '/#/note/download',{waitUntil:'domcontentloaded'});
       await page.locator('#noteReleaseMeta strong').waitFor({timeout:15000});
-      assert.match(await page.locator('#noteReleaseMeta').innerText(),/v1\.6\.6/);
+      assert.match(await page.locator('#noteReleaseMeta').innerText(),/v1\.6\.7/);
       await page.getByRole('tab',{name:'macOS'}).click();
       assert.equal(await page.locator('a[href$="-arm64.dmg"]').count(),1);
       assert.equal(await page.locator('a[href$="-x64.dmg"]').count(),1);
       await page.getByRole('tab',{name:'Windows'}).click();
-      assert.equal(await page.locator('a[href$="Nowen-Note-1.6.6-setup.exe"]').count(),1);
+      assert.equal(await page.locator('a[href$="Nowen-Note-1.6.7-setup.exe"]').count(),1);
       assert.equal(await page.getByText('Windows Lite 轻量版',{exact:true}).count(),0);
       await page.locator('summary').first().click();
-      assert.equal(await page.locator('a[href$="Nowen-Note-1.6.6-portable.exe"]').count(),1);
+      assert.equal(await page.locator('a[href$="Nowen-Note-1.6.7-portable.exe"]').count(),1);
       await page.getByRole('tab',{name:'绿联 UGOS'}).click();
       assert.equal(await page.locator('a[href$=".upk"]').count(),0);
       assert.match(await page.locator('.note-platform-panel').innerText(),/未提供 UGOS UPK/);
@@ -86,9 +87,10 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       assert.equal(await page.getByRole('link',{name:'在华为应用市场下载'}).getAttribute('href'),appGalleryUrl);
       await page.getByRole('tab',{name:'浏览器插件'}).click();
       assert.equal(await page.locator('a[href*="chromewebstore.google.com"]').count(),1);
+      assert.equal(await page.locator('.note-platform-panel a[href$=".zip"]').count(),0);
       await page.getByRole('tab',{name:'Docker / NAS'}).click();
-      assert.match(await page.locator('.note-code').innerText(),/--branch v1\.6\.6/);
-      assert.match(await page.locator('.note-code').innerText(),/NOWEN_IMAGE_TAG=v1\.6\.6 docker compose/);
+      assert.match(await page.locator('.note-code').innerText(),/--branch v1\.6\.7/);
+      assert.match(await page.locator('.note-code').innerText(),/NOWEN_IMAGE_TAG=v1\.6\.7 docker compose/);
       await page.goto(base + '/#/note/quick-start');
       assert.match(await page.locator('h1').first().innerText(),/快速|上手|入门/);
       await page.goto(base + '/#/reader/quick-start');
@@ -97,7 +99,7 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       assert.ok((await page.locator('.guide-grid').count())===1);
       await page.goto(base + '/#/note');
       assert.match(await page.locator('h1').innerText(),/Nowen Note 弄文笔记/);
-      assert.match(await page.locator('.note-release-highlight').innerText(),/v1\.6\.6 更新亮点/);
+      assert.match(await page.locator('.note-release-highlight').innerText(),/v1\.6\.7 更新亮点/);
       assert.deepEqual(errors,[]);
     } finally { await browser.close(); }
   });
@@ -105,7 +107,7 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
 test('Chromium: verified R2 manifest selects CDN and preserves GitHub fallback without listing absent UGOS UPK',async()=>{
   const browser=await chromium.launch({headless:true});
   const page=await browser.newPage({locale:"zh-CN"});
-  const raw=JSON.parse(await fs.readFile(path.join(root,'assets/data/nowen-note-stable.json'),'utf8'));
+  const raw=JSON.parse(await fs.readFile(path.join(root,'tests/fixtures/nowen-note-v166-release.json'),'utf8'));
   const allowNames=[
     'Nowen-Note-1.6.6-setup.exe','Nowen-Note-1.6.6-arm64.dmg','Nowen-Note-1.6.6-x64.dmg',
     'Nowen-Note-1.6.6-x86_64.AppImage','Nowen-Note-1.6.6-amd64.deb','Nowen-Note-1.6.6.apk',
@@ -115,6 +117,7 @@ test('Chromium: verified R2 manifest selects CDN and preserves GitHub fallback w
   const manifest={schema:1,version:'v1.6.6',assets:allowNames.map(name=>({
     name,size:raw.assets.find(a=>a.name===name).size
   }))};
+  await page.route('**/assets/data/nowen-note-stable.json',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(raw)}));
   await page.route('https://api.github.com/repos/cropflre/nowen-note/releases/latest',fakeApi);
   await page.route('https://download.nowen.cn/v1.6.6/manifest.json',route=>route.fulfill({
     status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},
@@ -182,17 +185,17 @@ test('Chromium: responsive no overflow on all required widths', async () => {
     }
   } finally { await browser.close(); }
 });
-test('Chromium: newer formal release with missing assets never reuses v1.6.6 downloads',async()=>{
+test('Chromium: newer formal release with missing assets never reuses v1.6.7 downloads',async()=>{
   const browser=await chromium.launch({headless:true});
   const page=await browser.newPage({locale:"zh-CN"});
-  const release={tag_name:'v1.6.7',published_at:'2026-12-15T00:00:00Z',
-    html_url:'https://github.com/cropflre/nowen-note/releases/tag/v1.6.7',
+  const release={tag_name:'v1.6.8',published_at:'2026-12-15T00:00:00Z',
+    html_url:'https://github.com/cropflre/nowen-note/releases/tag/v1.6.8',
     draft:false,prerelease:false,assets:[]};
   await page.route('https://api.github.com/repos/cropflre/nowen-note/releases/latest',route=>
     route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(release)}));
   try {
     await page.goto(base+'/#/note/download');
-    await page.locator('#noteReleaseMeta strong').getByText('v1.6.7').waitFor({timeout:15000});
+    await page.locator('#noteReleaseMeta strong').getByText('v1.6.8').waitFor({timeout:15000});
     assert.equal(await page.locator('.note-platform-panel a[href$="-setup.exe"]').count(),0);
     assert.match(await page.locator('.note-platform-panel').innerText(),/未提供安装包/);
   } finally {await browser.close();}
@@ -393,7 +396,7 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       }
       await page.goto(base+'/#/note/download');
       await page.locator('#noteReleaseMeta strong').waitFor();
-      assert.match(await page.locator('#noteReleaseMeta strong').innerText(),/Latest stable release v1\.6\.6/);
+      assert.match(await page.locator('#noteReleaseMeta strong').innerText(),/Latest stable release v1\.6\.7/);
       for(const tab of await page.locator('[data-note-platform]').all()){await tab.click();await noChineseUI();}
       await page.getByRole('tab',{name:'macOS'}).click();
       assert.equal(await page.locator('a[href$="-arm64.dmg"]').count(),1);
@@ -401,13 +404,13 @@ for (const [engineName, engine] of [['Chromium',chromium],['Firefox',firefox],['
       assert.equal(await page.getByRole('link',{name:'Download from Huawei AppGallery'}).getAttribute('href'),appGalleryUrl);
       await noChineseUI();
       await page.getByRole('tab',{name:'Docker / NAS'}).click();
-      assert.match(await page.locator('.note-code').innerText(),/NOWEN_IMAGE_TAG=v1\.6\.6/);
+      assert.match(await page.locator('.note-code').innerText(),/NOWEN_IMAGE_TAG=v1\.6\.7/);
       await page.goto(base+'/#/note');
       await page.locator('.note-hero-product').waitFor();
       await noChineseUI();
       await page.goto(base+'/#/note/features');
-      await page.getByRole('heading',{name:'Sync, editing and mobile improvements',exact:true,level:1}).waitFor();
-      assert.equal(await page.locator('h1').innerText(),'Sync, editing and mobile improvements');
+      await page.getByRole('heading',{name:'Performance, sync and security',exact:true,level:1}).waitFor();
+      assert.equal(await page.locator('h1').innerText(),'Performance, sync and security');
       await noChineseUI();
       await page.goto(base+'/#/note/changelog');
       await page.getByRole('heading',{name:'Releases & updates',exact:true,level:1}).waitFor();
@@ -507,7 +510,7 @@ for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',
       const pic=page.locator('#articleBody img').first();
       await pic.scrollIntoViewIfNeeded();
       await page.waitForFunction(()=>document.querySelector('#articleBody img')?.naturalWidth>0);
-      assert.ok(await page.locator('#articleBody').innerText().then(t=>t.includes('1.6.7 开发预览')));
+      assert.ok(await page.locator('#articleBody').innerText().then(t=>t.includes('1.6.7 正式版教程')));
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
       await pic.click();
       await page.locator('#imageLightbox.open').waitFor();
@@ -564,7 +567,7 @@ for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',
 for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',webkit]]){
   test(name+': historical releases are ordered, localized and available offline from GitHub API',async()=>{
     const browser=await engine.launch({headless:true});
-    const versions=['v1.6.6','v1.6.5','v1.6.4','v1.6.3','v1.6.2','v1.6.1','v1.6.0','v1.5.5','v1.5.4','v1.5.3','v1.5.2','v1.5.1','v1.5.0'];
+    const versions=['v1.6.7','v1.6.6','v1.6.5','v1.6.4','v1.6.3','v1.6.2','v1.6.1','v1.6.0','v1.5.5','v1.5.4','v1.5.3','v1.5.2','v1.5.1','v1.5.0'];
     try{
       for(const locale of name==='Chromium'?['zh-CN','zh-TW','en','ja','ko']:['zh-CN','en']){
         const page=await browser.newPage({locale,viewport:{width:390,height:844}});
@@ -572,7 +575,7 @@ for(const [name,engine] of [['Chromium',chromium],['Firefox',firefox],['WebKit',
           await page.route('https://api.github.com/**',fakeApi);
           await page.goto(base+'/?lang='+locale+'#/note/changelog');
           const cards=page.locator('.note-version-list article');
-          await cards.nth(12).waitFor();
+          await cards.nth(versions.length-1).waitFor();
           const hrefs=await cards.locator('a[href*="/releases/tag/"]').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href').split('/').pop()));
           assert.deepEqual(hrefs,versions);
           assert.equal(await cards.count(),versions.length);

@@ -10,7 +10,7 @@ const baseline=['help-data-v2.js','help-reader-v3.js','help-note-v4.js','help-co
 const before=load(baseline).NOWEN_HELP.note;
 const note=load([...baseline,'help-note-v167.js']).NOWEN_HELP.note;
 const newArticles=note.articles.filter(a=>!before.articles.some(b=>b.slug===a.slug));
-test('all original Note guides retained, 16 new illustrated guides, stable release unchanged',()=>{
+test('all original Note guides retained, 16 new illustrated guides, verified stable v1.6.7',()=>{
   assert.equal(before.articles.length,42);
   assert.equal(note.articles.length,58);
   assert.equal(newArticles.length,16);
@@ -19,11 +19,13 @@ test('all original Note guides retained, 16 new illustrated guides, stable relea
   for(const article of newArticles){
     assert.ok(note.groups.some(g=>g.id===article.group),article.slug);
     assert.match(article.body,/<figure[^>]*>/,article.slug);
-    if(article.versionPreview) assert.match(article.body,/1\.6\.7 开发预览/,article.slug);
+    assert.ok(!article.versionPreview,article.slug);
+    assert.doesNotMatch(article.body,/1\.6\.7 开发预览|尚未发布时请继续使用稳定版/,article.slug);
+    assert.doesNotMatch(article.title,/（预览）$/,article.slug);
     for(const match of article.body.matchAll(/href="#\/note\/([^"]+)"/g))
       assert.ok(note.articles.some(a=>a.slug===match[1]),article.slug+' -> '+match[1]);
   }
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root,'assets/data/nowen-note-stable.json'),'utf8')).tag_name,'v1.6.6');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root,'assets/data/nowen-note-stable.json'),'utf8')).tag_name,'v1.6.7');
 });
 test('new tutorial screenshots exist and new guide metadata is localized',()=>{
   for(const article of note.articles) for(const match of article.body.matchAll(/src="(assets\/help\/note\/v167\/[^"]+)"/g))

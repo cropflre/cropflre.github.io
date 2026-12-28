@@ -3,32 +3,30 @@
 <title>Nowen Note（弄文笔记）· 开源 Markdown 笔记与自托管知识库</title>
 <meta name="description" content="Nowen Note（弄文笔记）是一款开源、可自托管的笔记与知识管理工具，支持 Markdown、富文本、AI 写作、任务管理、Windows、Mac、Android 与 NAS / Docker 部署。" />
 <link rel="canonical" href="https://nowen.cn/note/" />
-<meta property="og:title" content="Nowen Note v1.6.6 · 同步、编辑与移动端" /><meta property="og:type" content="website" />
+<meta property="og:title" content="Nowen Note v1.6.7 · 性能、同步与安全" /><meta property="og:type" content="website" />
 <meta property="og:url" content="https://nowen.cn/note/" />
 <meta property="og:image" content="https://nowen.cn/assets/images/note-desktop-tree.png" />
 <link rel="stylesheet" href="../assets/css/help-v2.css" /><link rel="stylesheet" href="../assets/css/note-site-v1.css" /><link rel="stylesheet" href="../assets/css/nowen-ui-v2.css" /><link rel="stylesheet" href="../assets/css/site-icp.css" />
 <script defer src="../assets/js/site-visits-config.js"></script>
 <script defer src="../assets/js/site-visits.js"></script>
 <link rel="stylesheet" href="../assets/css/site-language.css" />
-<script defer src="../assets/js/site-language-en.js"></script>
-<script defer src="../assets/js/site-language-zh-tw.js"></script>
-<script defer src="../assets/js/site-language-ja.js"></script>
-<script defer src="../assets/js/site-language-ko.js"></script>
+<script defer src="../assets/js/site-language-en.js?v=1.6.7"></script>
+<script defer src="../assets/js/site-language-zh-tw.js?v=1.6.7"></script>
+<script defer src="../assets/js/site-language-ja.js?v=1.6.7"></script>
+<script defer src="../assets/js/site-language-ko.js?v=1.6.7"></script>
 <script defer src="../assets/js/site-language-common.js"></script>
 <script defer src="../assets/js/site-language.js"></script>
 </head>
 <body><main class="note-site">
 <nav class="note-navigation"><a href="../#/">← 返回首页</a><div class="note-nav-items"><a class="is-current" href="../#/note">产品介绍</a><a href="../#/note/download">下载中心</a><a href="../#/note/tutorials">教程</a><a href="https://community.nowen.cn" target="_blank" rel="noopener noreferrer">弄文社区 ↗</a></div></nav>
-<header class="note-hero"><div class="note-hero-text"><span class="note-kicker">弄文笔记 · 开源自托管</span><h1>Nowen Note 弄文笔记</h1><p>写篇笔记，存点资料。家里有 NAS，也能装一份。v1.6.6 已正式发布，改善笔记保存和同步，优化小屏日历，新增繁体中文、日语和韩语。已镜像到 R2 的安装包优先使用 download.nowen.cn 分发，GitHub 原站保留备用。</p>
-<div class="note-actions"><a class="note-cta" href="../#/note/download">下载 Nowen Note</a><a class="note-secondary" href="../#/note/nas">查看部署教程</a><a class="note-quiet" href="https://github.com/cropflre/nowen-note/releases/tag/v1.6.6">GitHub Release ↗</a></div></div>
+<header class="note-hero"><div class="note-hero-text"><span class="note-kicker">弄文笔记 · 开源自托管</span><h1>Nowen Note 弄文笔记</h1><p>写篇笔记，存点资料。家里有 NAS，也能装一份。v1.6.7 已正式发布，改善加载、同步、编辑器和权限安全。</p>
+<div class="note-actions"><a class="note-cta" href="../#/note/download">下载 Nowen Note</a><a class="note-secondary" href="../#/note/nas">查看部署教程</a><a class="note-quiet" href="https://github.com/cropflre/nowen-note/releases/tag/v1.6.7">GitHub Release ↗</a></div></div>
 <div class="note-hero-art"><img src="../assets/images/note-desktop-tree.png" alt="Nowen Note 正式版桌面端目录树与 Markdown 笔记界面" width="1440" height="900" /></div></header>
-<section class="note-section"><div class="note-section-heading"><span>v1.6.6 · 正式发布</span><h2>同步、编辑与移动端更新</h2></div>
-<div class="note-values"><article><b>同步与保存</b><p>减少没有编辑时触发的保存、误报冲突和重复副本。</p></article>
-<article><b>待办与移动端</b><p>小屏日历更紧凑，精简模式可切换工作区。</p></article>
-<article><b>多语言和 MCP</b><p>新增繁体中文、日语和韩语，ChatGPT 网页版可按笔记本 OAuth 授权。</p></article>
-<article><b>飞牛 Docker 安装</b><p>飞牛只提供支持 AMD64、ARM64 的 Docker FPK，不再提供原生安装包。</p></article></div>
+<section class="note-section"><div class="note-section-heading"><span>v1.6.7 · 正式发布</span><h2>性能、同步与安全更新</h2></div>
+<div class="note-values"><article><b>加载与搜索</b><p>大笔记库的目录、搜索与首次同步更快，首屏脚本下载量实测减少约 30%。</p></article><article><b>离线同步与恢复</b><p>保留冲突双方正文、自动重试待上传修改与附件，并提供撤权工作区冻结记录的导出恢复入口。</p></article><article><b>编辑器与时间规划</b><p>富文本支持标题折叠与表格交互，脑图支持节点图片；新增周期日程计划与当日打卡。</p></article><article><b>权限与安全</b><p>收紧分享、同步管理、密码目录及令牌的访问权限；建议旧版服务器及时升级。</p></article></div>
+<p>v1.6.7 提供 AMD64、ARM64 双架构 Docker 镜像。Android 升级需安装完整 APK。发布包以 GitHub Release 为准。</p>
 <p class="note-fine">实时同步依赖同一服务端、账号及在线网络；真实并发冲突仍可能需要处理。升级前备份数据库、附件与配置。macOS 未签名或公证；Windows GitHub 直装 EXE 未签名。</p>
-<p><a class="note-secondary" href="../#/note/changelog">查看 v1.6.6 更新 →</a> <a class="note-secondary" href="https://github.com/cropflre/nowen-note/releases/tag/v1.6.6">GitHub 正式 Release ↗</a></p></section>
+<p><a class="note-secondary" href="../#/note/changelog">查看 v1.6.7 更新 →</a> <a class="note-secondary" href="https://github.com/cropflre/nowen-note/releases/tag/v1.6.7">GitHub 正式 Release ↗</a></p><p>自有代码采用 GNU AGPLv3，另提供独立商业许可；个人和企业自托管无需购买商业许可，第三方组件遵循各自许可。 <a href="https://github.com/cropflre/nowen-note/blob/v1.6.7/LICENSING.md">查看双授权说明 ↗</a></p></section>
 <section class="note-section"><div class="note-section-heading"><h2>一个地方，管理笔记、知识与待办</h2></div>
 <div class="note-values">
 <article><b>Markdown 和富文本</b><p>自由记录，使用知识树分类与管理内容。</p></article>
