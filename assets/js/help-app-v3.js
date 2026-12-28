@@ -147,6 +147,7 @@
     const note = `<div class="hero-copy">
           <h1>${heroTitle('Nowen Note 弄文笔记')}</h1>
           <p>写篇笔记，存点资料。家里有 NAS，也能装一份。</p>
+          <p class="hero-subnote"><a href="#/note/changelog">查看 v1.6.7 更新 →</a></p>
           <div class="hero-links">
             <a class="hero-download-link" href="#/note/download">下载 Nowen Note</a>
             <a class="hero-guide-link" href="#/note/nas">查看部署教程</a>

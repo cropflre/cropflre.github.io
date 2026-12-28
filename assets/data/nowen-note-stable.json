@@ -1,63 +1,74 @@
 {
-  "tag_name": "v1.6.6",
-  "published_at": "2026-12-19T15:54:18Z",
-  "html_url": "https://github.com/cropflre/nowen-note/releases/tag/v1.6.6",
-  "verified_at": "2026-12-20",
+  "tag_name": "v1.6.7",
+  "published_at": "2026-12-28T11:01:33Z",
+  "html_url": "https://github.com/cropflre/nowen-note/releases/tag/v1.6.7",
+  "verified_at": "2026-12-28",
   "assets": [
     {
-      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.6/nowen-clipper-0.5.0-edge.zip",
-      "name": "nowen-clipper-0.5.0-edge.zip",
-      "size": 190195
+      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.7/Nowen-Note-1.6.7-amd64.deb",
+      "name": "Nowen-Note-1.6.7-amd64.deb",
+      "size": 108416836,
+      "digest": "sha256:0bd89652f0be35ee7e7b5576c1b4b05cba2a6b84bfbba658792a43e2f2b818b0"
     },
     {
-      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.6/nowen-clipper-0.5.0-firefox.zip",
-      "name": "nowen-clipper-0.5.0-firefox.zip",
-      "size": 190273
+      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.7/Nowen-Note-1.6.7-arm64.dmg",
+      "name": "Nowen-Note-1.6.7-arm64.dmg",
+      "size": 143556381,
+      "digest": "sha256:d6a9a0a37cc0cf6b9f24df453d5daa40dbc48ef9f3ae118a58b92eba0f08f8c2"
     },
     {
-      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.6/nowen-clipper-0.5.0.zip",
-      "name": "nowen-clipper-0.5.0.zip",
-      "size": 190195
+      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.7/Nowen-Note-1.6.7-arm64.zip",
+      "name": "Nowen-Note-1.6.7-arm64.zip",
+      "size": 152142125,
+      "digest": "sha256:df8951c24c4694b50d4d769e32d9e65c859d67fc4a8982152b08c28cb3b60187"
     },
     {
-      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.6/Nowen-Note-1.6.6-amd64.deb",
-      "name": "Nowen-Note-1.6.6-amd64.deb",
-      "size": 106941748
+      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.7/Nowen-Note-1.6.7-portable.exe",
+      "name": "Nowen-Note-1.6.7-portable.exe",
+      "size": 177714209,
+      "digest": "sha256:8ad51f96c42fe60944b7dd3314b5ef296f9341d50a84bb8bec7002d814d66453"
     },
     {
-      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.6/Nowen-Note-1.6.6-arm64.dmg",
-      "name": "Nowen-Note-1.6.6-arm64.dmg",
-      "size": 141784281
+      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.7/Nowen-Note-1.6.7-setup.exe",
+      "name": "Nowen-Note-1.6.7-setup.exe",
+      "size": 129330805,
+      "digest": "sha256:bbd8e6e23219357cb19106ce86f14e19018d3ec1fd6bee7a960619e9c8923bd7"
     },
     {
-      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.6/Nowen-Note-1.6.6-portable.exe",
-      "name": "Nowen-Note-1.6.6-portable.exe",
-      "size": 175654111
+      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.7/Nowen-Note-1.6.7-x64.dmg",
+      "name": "Nowen-Note-1.6.7-x64.dmg",
+      "size": 147926350,
+      "digest": "sha256:5000777eb3525978d899c948a577265d090f79776e2ee4ef228047020d710f80"
     },
     {
-      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.6/Nowen-Note-1.6.6-setup.exe",
-      "name": "Nowen-Note-1.6.6-setup.exe",
-      "size": 127419901
+      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.7/Nowen-Note-1.6.7-x64.zip",
+      "name": "Nowen-Note-1.6.7-x64.zip",
+      "size": 157930044,
+      "digest": "sha256:d5f528a3d555ea1d5f0609f148c4cadbb0334870ed15c2150019251b8a748271"
     },
     {
-      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.6/Nowen-Note-1.6.6-x64.dmg",
-      "name": "Nowen-Note-1.6.6-x64.dmg",
-      "size": 146081430
+      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.7/Nowen-Note-1.6.7-x86_64.AppImage",
+      "name": "Nowen-Note-1.6.7-x86_64.AppImage",
+      "size": 155957842,
+      "digest": "sha256:7b706aaf70e8388d631f18ec1a48093c33ac168f9503cd78ffe244ee3583a11c"
     },
     {
-      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.6/Nowen-Note-1.6.6-x86_64.AppImage",
-      "name": "Nowen-Note-1.6.6-x86_64.AppImage",
-      "size": 153870805
+      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.7/Nowen-Note-1.6.7.aab",
+      "name": "Nowen-Note-1.6.7.aab",
+      "size": 26330580,
+      "digest": "sha256:af238a052e46f6378af182f8b401a7160b1d2c91994c1ba7a11af1503d4fc0ff"
     },
     {
-      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.6/Nowen-Note-1.6.6.apk",
-      "name": "Nowen-Note-1.6.6.apk",
-      "size": 28989857
+      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.7/Nowen-Note-1.6.7.apk",
+      "name": "Nowen-Note-1.6.7.apk",
+      "size": 31083648,
+      "digest": "sha256:1aea78f8ae1f4aeafd6539c56d058c914cb9fd3f350f81cf4901a65d69b24a31"
     },
     {
-      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.6/nowen-note-1.6.6.fpk",
-      "name": "nowen-note-1.6.6.fpk",
-      "size": 50176
+      "browser_download_url": "https://github.com/cropflre/nowen-note/releases/download/v1.6.7/nowen-note-1.6.7.fpk",
+      "name": "nowen-note-1.6.7.fpk",
+      "size": 50197,
+      "digest": "sha256:24f3112bac25fcd0a5df10c3dd1843f1be73ab91ee6fd2ae43e5b41a743ef76e"
     }
   ]
 }

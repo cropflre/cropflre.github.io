@@ -20,7 +20,7 @@ async function check(page,id){
  assert.equal(await panel.locator('h1').textContent(),title[id]);
  assert.equal(await region.getByRole('tab',{selected:true}).getAttribute('id'),'hero-tab-'+id);
  await panel.locator('figcaption a').first().waitFor({state:'visible'});
- assert.deepEqual(await panel.locator('a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),({note:['#/note/download','#/note/nas','#/note'],reader:['#/reader/download','#/reader/nas','/reader/','https://github.com/cropflre/nowen-reader','#/reader/tutorials'],video:['#/video/download','#/video/nas','/video/','https://github.com/cropflre/nowen-video','#/video/tutorials','https://github.com/cropflre/nowen-video/releases'],bookmarks:['https://github.com/cropflre/NOWEN/releases','https://github.com/cropflre/NOWEN/blob/main/README.md','https://github.com/cropflre/NOWEN']})[id]);
+ assert.deepEqual(await panel.locator('a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),({note:['#/note/changelog','#/note/download','#/note/nas','#/note'],reader:['#/reader/download','#/reader/nas','/reader/','https://github.com/cropflre/nowen-reader','#/reader/tutorials'],video:['#/video/download','#/video/nas','/video/','https://github.com/cropflre/nowen-video','#/video/tutorials','https://github.com/cropflre/nowen-video/releases'],bookmarks:['https://github.com/cropflre/NOWEN/releases','https://github.com/cropflre/NOWEN/blob/main/README.md','https://github.com/cropflre/NOWEN']})[id]);
  assert.equal(await panel.locator('.shot-note-item').count(),2);
  await page.waitForFunction(()=>document.querySelector('.home-hero-panel:not([hidden]) .studio-preview-image')?.naturalWidth>0);
  assert.equal(await region.locator('.home-hero-panel[hidden][inert][aria-hidden="true"]').count(),3);

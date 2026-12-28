@@ -20,7 +20,7 @@ test('v1.3.1 retains and updates all 15 old Reader routes and adds ten version-s
   for(const a of before.articles){const next=reader.articles.find(b=>b.slug===a.slug);assert.ok(next,a.slug);assert.notEqual(next.body,a.body);}
   for(const a of reader.articles){assert.ok(reader.groups.some(g=>g.id===a.group),a.slug);assert.match(a.body,/releases\/tag\/v1\.3\.1/,a.slug);for(const l of a.body.matchAll(/href="#\/reader\/([^"]+)"/g))assert.ok(reader.articles.some(b=>b.slug===l[1]),a.slug+' broken link '+l[1]);}
   assert.deepEqual(JSON.parse(JSON.stringify(data.note)),JSON.parse(JSON.stringify(load(baseline).NOWEN_HELP.note)));
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root,'assets/data/nowen-note-stable.json'),'utf8')).tag_name,'v1.6.6');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root,'assets/data/nowen-note-stable.json'),'utf8')).tag_name,'v1.6.7');
 });
 test('24 guides have genuine v1.3.1 figures; Cloudflare page explicitly does not claim a real deployment',()=>{
   const illustrated=reader.articles.filter(a=>a.body.includes('<figure class="article-figure">'));
