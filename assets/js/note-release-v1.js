@@ -71,20 +71,28 @@
 
   // Trust GitHub Release for the file identity and expected size; use R2 only for
   // objects explicitly enumerated in the verified, version-specific R2 manifest.
-  function isApprovedMirrorName(name, tag) {
+  function expectedMirrorNames(assets, tag) {
     const version = tag.slice(1);
-    const selected = [
+    const names = assets.map(a => a.name);
+    const preferredFpk = 'nowen-note-' + version + '-fpk-r1.fpk';
+    const required = [
       'Nowen-Note-' + version + '-setup.exe',
       'Nowen-Note-' + version + '-arm64.dmg',
       'Nowen-Note-' + version + '-x64.dmg',
       'Nowen-Note-' + version + '-x86_64.AppImage',
       'Nowen-Note-' + version + '-amd64.deb',
       'Nowen-Note-' + version + '.apk',
-      'nowen-note-' + version + '-fpk-r1.fpk',
-      'nowen-note-' + version + '.fpk'
+      names.includes(preferredFpk) ? preferredFpk : 'nowen-note-' + version + '.fpk'
     ];
-    return selected.indexOf(name) !== -1 ||
-      /^nowen-clipper-\d+\.\d+\.\d+(?:-(?:edge|firefox))?\.zip$/.test(name);
+    if (required.some(name => names.filter(n => n === name).length !== 1)) return null;
+    const clipper = [
+      /^nowen-clipper-\d+\.\d+\.\d+-edge\.zip$/,
+      /^nowen-clipper-\d+\.\d+\.\d+-firefox\.zip$/,
+      /^nowen-clipper-\d+\.\d+\.\d+\.zip$/
+    ].map(pattern => names.filter(name => pattern.test(name)));
+    if (clipper.every(matches => matches.length === 0)) return new Set(required);
+    if (!clipper.every(matches => matches.length === 1)) return null;
+    return new Set(required.concat(clipper.map(matches => matches[0])));
   }
 
   async function resolveMirrors(release, fetcher) {
@@ -96,12 +104,14 @@
       if (!response || !response.ok) return release;
       const manifest = await response.json();
       if (!manifest || manifest.schema !== 1 || manifest.version !== tag ||
-        !Array.isArray(manifest.assets) || manifest.assets.length !== 10) return release;
+        !Array.isArray(manifest.assets)) return release;
+      const expected = expectedMirrorNames(release.assets, tag);
+      if (!expected || manifest.assets.length !== expected.size) return release;
       const byName = new Map(release.assets.map(function (asset) { return [asset.name, asset]; }));
       const approved = new Map();
       for (const row of manifest.assets) {
         if (!row || typeof row.name !== 'string' || !Number.isSafeInteger(row.size) ||
-          !isApprovedMirrorName(row.name, tag) || !byName.has(row.name) ||
+          !expected.has(row.name) || !byName.has(row.name) ||
           byName.get(row.name).size !== row.size || approved.has(row.name)) return release;
         approved.set(row.name, row);
       }

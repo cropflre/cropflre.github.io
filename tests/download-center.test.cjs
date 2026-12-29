@@ -190,3 +190,32 @@ test('static SEO pages and downloadable fallback shipped', () => {
   for(const file of ['download/index.html','note/index.html','sitemap.xml','robots.txt',
     'assets/css/note-site-v1.css']) assert.ok(fs.existsSync(path.join(root,file)));
 });
+
+test('v1.6.7 store-only manifest accepts seven exact verified packages; preserves GitHub fallback', async () => {
+  const m=S.matrix(official);
+  const selected=['winSetup','macArm','macIntel','linuxAppImage','linuxDeb','androidApk','fnosFpk'].map(key=>({name:m[key].name,size:m[key].size}));
+  const manifest={schema:1,version:official.version,assets:selected};
+  const resolve=(r, body)=>S.resolveMirrors(r,async()=>({ok:true,json:async()=>body}));
+  const result=await resolve(official,manifest);
+  assert.equal(result.assets.filter(a=>a.source==='r2').length,7);
+  for(const key of ['winSetup','androidApk','fnosFpk']) {
+    assert.equal(S.matrix(result)[key].url,'https://download.nowen.cn/v1.6.7/'+m[key].name);
+    assert.equal(S.matrix(result)[key].githubUrl,m[key].url);
+  }
+  assert.equal(S.matrix(result).winPortable.url,m.winPortable.url);
+  assert.equal(S.matrix(result).clipperZip,undefined);
+  for(const bad of [
+    {...manifest,version:'v1.6.6'},
+    {...manifest,assets:selected.slice(1)},
+    {...manifest,assets:selected.map((a,i)=>i===0?selected[1]:a)},
+    {...manifest,assets:selected.map((a,i)=>i===0?{...a,size:a.size+1}:a)},
+    {...manifest,assets:selected.map((a,i)=>i===0?{name:m.winPortable.name,size:m.winPortable.size}:a)}
+  ]) assert.equal(await resolve(official,bad),official);
+  const alternate={...m.fnosFpk,name:'nowen-note-1.6.7-fpk-r1.fpk'};
+  const both={...official,assets:official.assets.concat(alternate)};
+  assert.equal(await resolve(both,manifest),both);
+  const corrected={...manifest,assets:selected.slice(0,-1).concat({name:alternate.name,size:alternate.size})};
+  assert.equal(S.matrix(await resolve(both,corrected)).fnosFpk.source,'r2');
+  const partial={...official,assets:official.assets.concat(S.matrix(legacy).clipperZip)};
+  assert.equal(await resolve(partial,manifest),partial);
+});
