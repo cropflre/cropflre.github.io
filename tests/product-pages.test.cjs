@@ -8,10 +8,10 @@ const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const p=require('../assets/js/product-pages-v1.js');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const tags={reader:'v1.3.1',video:'v1.3.9'};
+const tags={reader:'v1.3.2',video:'v1.4.0'};
 const assets={
- reader:['nowen-reader-v1.3.1-arm64-v8a.apk','nowen-reader-v1.3.1-armeabi-v7a.apk','nowen-reader-v1.3.1-x86_64.apk','SHA256SUMS'],
- video:['nowen-video-android-1.3.9.apk','Nowen.Video_1.3.9_aarch64.dmg','Nowen.Video_1.3.9_x64-setup.exe','nowen-video-1.3.9.fpk','SHA256SUMS.txt','SHA256SUMS-desktop.txt','SHA256SUMS-fpk.txt']
+ reader:['nowen-reader-v1.3.2-arm64-v8a.apk','nowen-reader-v1.3.2-armeabi-v7a.apk','nowen-reader-v1.3.2-x86_64.apk','SHA256SUMS','nowen-reader-1.3.2-fnos-signed.fpk','fnos-SHA256SUMS.txt'],
+ video:['nowen-video-android-1.4.0.apk','Nowen.Video_1.4.0_aarch64.dmg','Nowen.Video_1.4.0_x64-setup.exe','nowen-video-1.4.0.fpk','SHA256SUMS-android.txt','nowen-video-1.4.0-linux-amd64.tar.gz','nowen-video-1.4.0-linux-arm64.tar.gz','SHA256SUMS.txt','SHA256SUMS-desktop.txt','SHA256SUMS-fpk.txt']
 };
 test('canonical Reader and Video HTML is generated from shared source, distinct and visible without JS',()=>{
  execFileSync(process.execPath,['scripts/build-product-pages.cjs','--check'],{cwd:root});
@@ -38,7 +38,7 @@ test('version-specific downloads reference only known published files, with Dock
   assert.ok(html.includes('https://github.com/cropflre/nowen-'+id+'/releases/tag/'+version));
   assert.ok(html.includes('/releases"'));
  }
- assert.doesNotMatch(p.render('reader','download'),/releases\/download\/v1\.3\.1\/[^"]+\.(?:fpk|dmg|exe|ipa)/);
+ assert.doesNotMatch(p.render('reader','download'),/releases\/download\/v1\.3\.2\/[^"]+\.(?:dmg|exe|ipa)/);
 });
 test('five locale product sections, real screenshot assets and help routes are complete',()=>{
  const ctx={window:{},DATA_DIR:'data'};
@@ -59,4 +59,18 @@ test('five locale product sections, real screenshot assets and help routes are c
    }
   }
  }
+});
+
+test('historical guides and screenshots distinguish their version from the current downloads',()=>{
+ for(const id of ['reader','video']){
+  for(const locale of p.LANGS){
+   const notice=p.guideNotice(id,locale);
+   assert.ok(notice.includes(p.data[id].shotVersion));
+   assert.ok(notice.includes('href="#/'+id+'/download">'+p.data[id].version));
+   assert.ok(p.render(id,'features',{locale}).includes('note-feature-label">'+p.data[id].shotVersion));
+  }
+ }
+ assert.equal(p.guideNotice('note'),'');
+ assert.match(p.render('video','download',{locale:'en'}),/macOS 27\.2\+/);
+ assert.match(p.render('video','download',{locale:'en'}),/not Apple-notarized/);
 });
