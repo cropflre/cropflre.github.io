@@ -16,7 +16,7 @@ test.before(async()=>{await new Promise(resolve=>{server=http.createServer(async
  }catch{if(!res.headersSent)res.writeHead(404);res.end();}
 }).listen(0,'127.0.0.1',()=>{base='http://127.0.0.1:'+server.address().port;resolve()})})});
 test.after(async()=>{await new Promise(resolve=>server.close(resolve))});
-const products=[{id:'reader',version:'v1.3.2',count:25,guide:'novel-series',name:'Nowen Reader',query:'跨卷阅读'},{id:'video',version:'v1.4.0',count:23,guide:'playback',name:'Nowen Video',query:'Remux'}];
+const products=[{id:'reader',version:'v1.3.2',count:25,guide:'novel-series',name:'Nowen Reader',query:'跨卷阅读'},{id:'video',version:'v1.4.1',count:23,guide:'playback',name:'Nowen Video',query:'Remux'}];
 const local=async page=>{await page.route('**/*',route=>route.request().url().startsWith(base)||/^(data:|blob:)/.test(route.request().url())?route.continue():route.abort());};
 const verify=async(page,id,sec,theme)=>{
  const shell=page.locator('.product-site[data-product="'+id+'"][data-product-section="'+sec+'"]');await shell.waitFor();

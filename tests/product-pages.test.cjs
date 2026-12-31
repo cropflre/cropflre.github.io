@@ -8,10 +8,10 @@ const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const p=require('../assets/js/product-pages-v1.js');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const tags={reader:'v1.3.2',video:'v1.4.0'};
+const tags={reader:'v1.3.2',video:'v1.4.1'};
 const assets={
  reader:['nowen-reader-v1.3.2-arm64-v8a.apk','nowen-reader-v1.3.2-armeabi-v7a.apk','nowen-reader-v1.3.2-x86_64.apk','SHA256SUMS','nowen-reader-1.3.2-fnos-signed.fpk','fnos-SHA256SUMS.txt'],
- video:['nowen-video-android-1.4.0.apk','Nowen.Video_1.4.0_aarch64.dmg','Nowen.Video_1.4.0_x64-setup.exe','nowen-video-1.4.0.fpk','SHA256SUMS-android.txt','nowen-video-1.4.0-linux-amd64.tar.gz','nowen-video-1.4.0-linux-arm64.tar.gz','SHA256SUMS.txt','SHA256SUMS-desktop.txt','SHA256SUMS-fpk.txt']
+ video:['nowen-video-android-1.4.1.apk','Nowen.Video_1.4.1_aarch64.dmg','Nowen.Video_1.4.1_x64-setup.exe','nowen-video-1.4.1-fnos-signed.fpk','SHA256SUMS-android.txt','nowen-video-1.4.1-linux-amd64.tar.gz','nowen-video-1.4.1-linux-arm64.tar.gz','SHA256SUMS.txt','SHA256SUMS-desktop.txt','SHA256SUMS-fnos-signed.txt']
 };
 test('canonical Reader and Video HTML is generated from shared source, distinct and visible without JS',()=>{
  execFileSync(process.execPath,['scripts/build-product-pages.cjs','--check'],{cwd:root});
@@ -71,6 +71,20 @@ test('historical guides and screenshots distinguish their version from the curre
   }
  }
  assert.equal(p.guideNotice('note'),'');
- assert.match(p.render('video','download',{locale:'en'}),/macOS 27\.2\+/);
+ assert.match(p.render('video','download',{locale:'en'}),/macOS 26\.0\+/);
  assert.match(p.render('video','download',{locale:'en'}),/not Apple-notarized/);
+});
+
+test('video 1.4.1 uses the same signed release assets and upgrade information in all five locales',()=>{
+ for(const locale of p.LANGS){
+  const html=p.render('video','download',{locale});
+  assert.match(html,/cropflre\/nowen-video:1\.4\.1/);
+  assert.match(html,/nowen-video-1\.4\.1-fnos-signed\.fpk/);
+  assert.match(html,/SHA256SUMS-fnos-signed\.txt/);
+  assert.match(html,/macOS 26\.0/);
+  assert.doesNotMatch(html,/v1\.4\.0|27\.2|nowen-video-1\.4\.1\.fpk/);
+  const release=p.render('video','changelog',{locale});
+  assert.match(release,/SQLite/);
+  assert.match(release,/v1\.3\.9/);
+ }
 });
